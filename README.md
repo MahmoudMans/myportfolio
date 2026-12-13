@@ -10,7 +10,7 @@ I am a software engineer and a Master's student in cybersecurity at Université 
 
 | Page | What it shows |
 | --- | --- |
-| Home | An operator profile, research interests, a skill audit with the technologies my projects use most, a simulated SOC dashboard, featured case files, a career log, certifications as access badges, community work and a contact form |
+| Home | An operator profile, research interests, a skill audit with the technologies my projects use most, featured case files, a career log, certifications as access badges, community work and a contact form |
 | `/projects` | 18 projects as case files, with search, category filters (Web, Mobile, AI, Security, DevOps) and a filter by technology, for example `/projects?stack=Spring%20Boot`. Each card opens a short case report |
 | `/projects/[slug]` | A full case file for each project: the problem, the approach, the engineering highlights, screenshots that open in a viewer, the stack, testing, results and related projects |
 | `/cv` | The full CV on one printable page: profile, experience, education, certifications, skills and languages |
@@ -23,7 +23,7 @@ Press Ctrl+` anywhere on the site, or the `>_` button, to open a terminal. Type 
 
 - [Next.js 16](https://nextjs.org) with the App Router, and React 19
 - TypeScript in strict mode
-- Plain CSS in `src/app/globals.css` for a dark, terminal-style design, and a small script without dependencies for the animations: the boot screen, the network behind the hero, typed text, the SOC dashboard, the filters, the 3D badges and the terminal. Every animation stops for people who ask their system for less motion
+- Plain CSS in `src/app/globals.css` for a dark, terminal-style design, and a small script without dependencies for the animations: the boot screen, the network behind the hero, typed text, the filters, the 3D badges and the terminal. Every animation stops for people who ask their system for less motion
 - [pdf-lib](https://pdf-lib.js.org) to build the PDF CV
 - The IBM Plex Mono and Sora typefaces, and icons drawn as inline SVG
 
@@ -81,7 +81,7 @@ Then open the address printed in the terminal, usually http://localhost:3000.
 | `certifications.ts` | Certifications, course certificates and learning paths |
 | `community.ts`, `posts.ts` | Community roles and events, and LinkedIn posts |
 | `skills.ts`, `languages.ts`, `timeline.ts` | Skills, spoken languages and the timeline |
-| `console.ts` | The terminal-style wording: section commands and titles, the typed headlines, badge styles, the SOC dashboard labels and the boot lines |
+| `console.ts` | The terminal-style wording: section commands and titles, the typed headlines, badge styles and the boot lines |
 | `navigation.ts`, `sections.ts`, `ui.ts` | Menus, section titles and interface labels |
 
 To add a project, add an entry to `projects.ts` and put its pictures in `public/images/projects/<slug>/`.

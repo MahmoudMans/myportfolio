@@ -6,7 +6,7 @@
    startChrome(): once per visit. Boot sequence, status strip, file-tree rail,
                   terminal, case report and screenshot dialogs, cursor, easter eggs.
    startPage():   on every page. Reveals, typed commands, hero, skills audit,
-                  SOC wall, filters, career log, badges, contact form, case pages.
+                  filters, career log, badges, contact form, case pages.
    Both return a cleanup function, so React can stop them cleanly.
    ══════════════════════════════════════════════════════════════════════ */
 import { ICON_PATHS } from "./icons";
@@ -131,7 +131,6 @@ const S = {
   sectionListeners: new Set(),
   themeListeners: new Set(),
   C: { accent: "0 255 156", accent2: "255 176 32", alert: "255 59 92", mono: "monospace" },
-  soc: { log() {}, recent: [] },
   booted: null,
   openCase: () => false,
   term: null,
@@ -801,7 +800,6 @@ function initTerminal(sc) {
     ["cv", "Open the CV page"],
     ["posts", "Open the LinkedIn posts"],
     ["resume", "Download my CV as a PDF"],
-    ["soc", "Latest events from the SOC wall"],
     null,
     ["ls", "List this directory (ls -a shows hidden files)"],
     ["cd <dir>", "Move to a section; cd .. goes home"],
@@ -916,15 +914,6 @@ function initTerminal(sc) {
       a.click();
       a.remove();
     },
-    async soc() {
-      if (!S.soc.recent.length) {
-        await print("The SOC wall runs on the home page. Taking you there.", "dim");
-        return nav("soc");
-      }
-      await print("tail -n 5 /var/log/soc/live.log   (simulated)", "dim");
-      for (const l of S.soc.recent.slice(-5)) await print(l);
-      await nav("soc");
-    },
     async ls(args) {
       const flags = args.filter((a) => a.startsWith("-")).join("");
       const target = args.find((a) => !a.startsWith("-"));
@@ -988,7 +977,6 @@ function initTerminal(sc) {
         ["80/tcp", "open", "about", "about"],
         ["443/tcp", "open", "case-files", "projects"],
         ["3306/tcp", "filtered", "mysql", ""],
-        ["5601/tcp", "open", "soc-wall", "soc"],
         ["8080/tcp", "open", "skill-audit", "skills"],
         ["8443/tcp", "open", "badges", "certs"],
         ["8888/tcp", "open", "research-lab", "research"],
@@ -1069,7 +1057,6 @@ function initTerminal(sc) {
     },
     async rm() {
       await print("Nice try. This incident has been logged.", "err");
-      S.soc.log("blocked", "Destructive command from the visitor terminal");
     },
     async exit() {
       close();
@@ -1093,7 +1080,6 @@ function initTerminal(sc) {
       confetti();
       await print("Good call. Here is where to send the offer:");
       await contactLines();
-      S.soc.log("flagged", "Privilege escalation by a recruiter, approved by the owner");
       return;
     }
     if (/^rm\b/.test(rest)) return commands.rm();
@@ -1412,7 +1398,6 @@ function initEggs(sc) {
     const red = !root().classList.contains("redteam");
     setTheme(red);
     toast(red ? "Red team mode engaged. Scope: this page only." : "Back to blue team. Shields up.");
-    S.soc.log(red ? "critical" : "blocked", red ? "Operator switched sides: red team mode" : "Operator back on the blue team");
   });
 
   if (!window.__consoleGreeted) {
@@ -1834,460 +1819,6 @@ function initSkills(sc) {
   }
 }
 
-/* ───────────────────────── 11. SOC DASHBOARD (everything here is simulated) ───────────────────────── */
-/* Simplified coastlines as flat [lon, lat, lon, lat, ...] rings; rasterised into the dotted map at load. */
-const LAND = [
-  /* North + Central America */ [-168,66,-162,68,-156,71,-141,70,-128,70,-116,69,-108,68,-96,68,-93,71,-85,69,-82,67,-87,64,-93,61,-94,58,-88,56.5,-82,55,-79,51.5,-78,55,-77,60,-78,62.5,-73,62,-69,59,-64,60,-61,56,-56,52,-59,49,-65,48.5,-61,46,-66,44.5,-70,43.5,-70,41.5,-74,40,-76,37,-76,35,-81,31.5,-80,27,-81,25,-82.5,28,-84,30,-89,30,-94,29.5,-97,27.5,-97.5,22,-96,19,-91.5,18.5,-90.5,21,-87,21.5,-88,16,-84,15.5,-83.5,11,-81,8.5,-77.5,8.5,-78,7,-81,7.5,-83,8.5,-86,11,-88,13,-92,14.5,-95,16,-100,17,-105,19.5,-106,23,-109,26,-112.5,30,-114.5,31.5,-114.5,30,-112,27,-110,24,-110,23,-112,25,-115,29,-117,32.5,-120.5,34.5,-123,38,-124.5,42,-124,47,-127,50,-131,54,-135,58,-141,60,-147,60.5,-152,58.5,-158,56.5,-164,54.5,-160,58,-164,60,-166,63,-162,64,-166,65.5],
-  /* South America */ [-77.5,8.5,-75,11,-72,12,-70,11.5,-64,10.5,-61,10,-57,6,-52,5,-50,1,-48,-1,-44,-2.5,-39,-3.5,-35,-5.5,-35,-9,-38,-13,-39,-18,-41,-22,-45,-24,-48.5,-27,-52,-32,-54,-34.5,-57,-36,-58,-38.5,-62,-39,-63,-42,-65.5,-45.5,-66,-48,-69,-51,-68.5,-53,-71,-54,-74.5,-52,-75,-47,-73,-42,-73.5,-37,-71.5,-31,-70.5,-24,-70.5,-18.5,-76,-14,-79,-8,-81,-5,-80,-2,-80,1,-78,2.5,-77.5,6],
-  /* Greenland */ [-70,78,-60,76,-55,70,-52,65,-48,61,-44,60,-41,63,-38,65.5,-30,68,-23,70,-20,74,-19,78],
-  /* Iceland */ [-24,65.5,-22,64,-18,63.5,-14,64.5,-15,66,-20,66.5],
-  /* Baffin */ [-88,73,-78,73.5,-68,70,-62,66.5,-66,62.5,-72,64,-78,65.5,-80,69.5,-88,70.5],
-  /* Victoria Island */ [-118,73,-106,73,-102,70.5,-112,69.5,-118,71],
-  /* Africa */ [-6,35.5,-2,35.2,3,36.8,10,37.2,11,33.5,15,32.3,19,30.5,20,32.5,23,32.5,25,31.6,29,31,32,31.3,32.5,30,34,27,35.5,24,37,21,38.5,18,40,15,43,12,43.5,11.5,45,10.5,51,12,51,10.5,48,5,45,2,42,-1,40,-4,39,-7,40,-11,40.5,-15,36,-19,35,-24,33,-26,32,-29,28,-33,24,-34,20,-34.8,18,-33.5,17,-29,15,-26,14,-22,12,-17,13.5,-12,12,-6,9,-1,9.5,3,8.5,4.5,5,6,1,6,-4,5,-8,4.5,-11,7,-13,9,-15,11,-17,14.5,-16.5,18,-16,21,-17,21.5,-15,24,-13,27.5,-10,29.5,-9.5,32,-7,34],
-  /* Madagascar */ [44,-16,47,-13.5,49.5,-12.5,50.5,-16,49,-20,47,-25,44.5,-25,43.5,-22,44,-19],
-  /* Eurasia */ [-9,37,-9.5,39,-9,43,-2,43.5,-1.2,46,-4.5,48.3,-1.5,48.7,1,50,3,51.3,5,53.3,8.5,54,8,57,10.5,57.7,10.5,56,10,54.5,12,54,14,54,18.5,54.7,21,55,21,57.5,24,57.5,23.5,59.3,28,59.7,30,60,28,60.5,23,60,21.5,61,21.5,63,25,65,24,65.8,22,65.5,17.5,62,17,60.5,18.5,59.5,16.5,57,16,56,13,55.5,12.5,56.5,11,59,8,58,5.5,59,5,62,9,64,12,66,14,68,18,69.8,23,70.8,28,71,31,70,33,69.3,41,67.5,40,65,44,66.3,44.5,68,53,68.5,60,69,66,69,68,71.5,73,71.5,73,73,80,73,87,75,100,77.5,106,77.5,112,76,113,73.5,125,73.5,130,71,140,72.5,150,71.5,160,70,170,70,180,69,180,65,178,64.5,175,62.5,170,60,165,59.8,162,58,163,56,160,53,157,51,156,54,155.5,57,157.5,58.5,161,60.2,163,62,158,61.7,154,59.5,148,59.3,142,59,135.5,54.7,138,54,141,53,140,48,135.5,44,132.5,43,130,42.5,129.5,40.5,127.5,39.5,129.5,36.5,129,35,126.5,34.5,126,37,125,38.5,124.5,40,121.6,38.9,122.2,40.6,121,40.9,119.5,39.8,117.8,39,119,37.5,122.5,37.2,119.5,35,121,32,122,30,120,27,118,24.5,114,22.5,110.5,21,108,21.5,106,19,108.5,15.5,109.5,12.5,107,10.5,105,9,104.5,10.5,101,13,100,13.5,99.5,10,101,6.5,103.5,4.5,104,1.5,101,2.5,98.5,8,98.5,12,97.5,16.5,94.5,16,94,19,91.5,22.5,89,22,86.5,20,82,16,80,13.5,80,10,77.5,8,76,10.5,74.5,14,73,17.5,72.7,21,70,21,68.5,23.5,66.5,25.3,61.5,25.2,57,25.7,56.3,27,54,26.7,51.5,27.8,50,30,48.5,30,48,28.5,50.5,25,51.5,26,51.6,24.3,54,24,56,26,56.5,24.5,58.5,23.5,59.8,22.5,58.5,20.5,57.5,19,55,17,52,16,48.5,14,45,12.8,43.3,12.7,42.7,15,40.5,19.5,39,22,37,25,35,28,34.8,29.5,34,28,32.6,30,32.3,31.2,34.3,31.3,35,33,36,35.8,36,36.8,33,36.2,30.5,36.5,28,36.7,27,37.5,26.5,39.5,26,40.2,29,41,31,41.2,35,42,38,41,41.5,41.5,41.5,43,39,44.3,37.5,45.3,39,47,37,46.8,35.5,45.3,33.5,44.5,33,46,30.5,46.3,29.5,45,28,43.5,28,41.8,26.2,40.7,24,40.8,22.8,40.3,23.5,38.5,23,36.5,21.5,37,21,39,19.5,40.5,19.5,42,16,43.5,13.5,45.5,12.3,45.3,12.5,44,14,42.3,16,41.7,18.5,40.2,17,39.5,16.5,38,15.7,38,16,39.7,14.5,40.7,12.5,41.5,10.5,43,9,44.3,6.5,43.2,3.5,43.3,3,41.8,0.5,40.5,-0.5,38.5,-2,36.8,-5,36.3,-6,36.7],
-  /* Great Britain */ [-5.5,50,-3,50.5,1.5,51.2,1.7,52.7,0,53.5,-1.5,55,-2,56,-2,57.7,-4,57.7,-3,58.6,-5,58.6,-6,57,-5.5,55.5,-3.5,54.8,-3,53.4,-4.7,53.2,-4.3,52,-5.2,51.8,-3.3,51.4],
-  /* Ireland */ [-10,52,-6.3,52.2,-6,54,-6.3,55.2,-8.2,55.2,-10,54],
-  /* Novaya Zemlya */ [52,71,57,70.6,55.5,73,60,75.5,68.5,76.8,62,76.3,55,74.5,53,72.5],
-  /* Chukotka, east of the date line */ [-180,65,-180,69,-175,67.5,-170,66,-172.5,64.5,-176,65.5],
-  /* Japan */ [130,31.5,131.5,31.5,132,33.5,135,33.5,137,34.7,139,35,140.8,35.7,141,38,142,39.5,141.5,41.3,140.2,41,140,39,138.5,37.5,137,37,136,36,133,35.5,131,34.3,129.7,33],
-  /* Hokkaido */ [140,42,141,43,141.7,45.3,143.5,44.2,145.5,43.5,144,43,143,42,141,42.5],
-  /* Sakhalin */ [142,46,143.5,47.5,143,49.5,144,50,143,54,142,53,142,49,141.8,47],
-  /* Taiwan */ [120,23,121,25,122,25,121,22],
-  /* Luzon */ [120,16,121,18.5,122.3,18.3,122,15,124,13,123,12.5,121,14],
-  /* Mindanao */ [122,7,124,8.5,126.3,9,126.3,6.5,125,5.8,124,7],
-  /* Sumatra */ [95.3,5.5,98,4,103,0,106,-3,105.5,-5.8,102,-4,98.5,0.5,96,3.5],
-  /* Borneo */ [109,1.5,112,3,115,5,117,7,119,5,118,1,116.5,-3.5,114,-4,110.5,-3,109,-0.5],
-  /* Java */ [105.5,-6.5,108,-6.5,111,-6.5,114.5,-7.5,114.5,-8.5,110,-8,106,-7.3],
-  /* Sulawesi */ [119,-3,120,1,124.8,1.5,121,-0.5,122.8,-4.5,121,-5,120.3,-3,120,-5.5],
-  /* New Guinea */ [131,-0.8,134,-0.8,135.5,-3.3,138,-1.7,141,-2.6,145,-4.5,147.5,-6,147,-7,150.5,-10.5,147,-9.5,144,-7.7,141,-9,138.5,-8,138,-5.5,133,-4,132,-2.8],
-  /* Sri Lanka */ [80,9.7,81.8,7.5,81,6,80,6,79.8,8],
-  /* Australia */ [113.5,-22,114,-26.5,115.7,-31.8,115,-34.3,118,-35,123.5,-33.9,129,-31.6,131.5,-31.5,135.5,-34.8,137.8,-32.8,138,-35.5,140.5,-38,143.5,-38.8,146.5,-39,150,-37.5,151.5,-33.5,153.5,-28.5,153,-25,149.5,-22,146,-19,145.5,-15,143.5,-14.2,142.5,-10.8,141.5,-13,141,-17.5,139,-17.5,135.5,-15,136.8,-12.2,132.5,-11.3,130,-12.5,129.5,-14.8,127,-14,125,-15.5,122.3,-18,119,-20,116,-21],
-  /* Tasmania */ [144.7,-40.8,148.3,-40.8,148,-43.3,146,-43.6,145.2,-42],
-  /* New Zealand, north */ [172.7,-34.5,174.5,-36.5,176,-37.5,178.5,-37.7,177,-39.5,175.3,-41.6,174.8,-39.5,173.8,-39.3,174.7,-37.5],
-  /* New Zealand, south */ [172.7,-40.6,174.3,-41.7,172.8,-43.8,171,-45.5,169,-46.6,166.5,-46,168,-44,171,-42],
-  /* Cuba */ [-84.8,21.9,-82,23.1,-79,22.4,-74.3,20.2,-77.7,19.9,-78,20.7,-80.5,21.8],
-  /* Hispaniola */ [-74.4,18.5,-72.8,19.9,-69.9,19.7,-68.4,18.6,-71,18.2,-73.5,18.2],
-].map((pts) => {
-  let x0 = 999;
-  let x1 = -999;
-  let y0 = 999;
-  let y1 = -999;
-  for (let i = 0; i < pts.length; i += 2) {
-    x0 = Math.min(x0, pts[i]);
-    x1 = Math.max(x1, pts[i]);
-    y0 = Math.min(y0, pts[i + 1]);
-    y1 = Math.max(y1, pts[i + 1]);
-  }
-  return { pts, x0, x1, y0, y1 };
-});
-const CASPIAN = [49, 46.5, 52.5, 46.8, 53, 45, 51, 44.5, 52.8, 42, 53.8, 40.5, 53.8, 37.2, 51.5, 36.7, 49, 37.5, 49.5, 40.5, 47.5, 43, 47, 45];
-
-function inRing(x, y, pts) {
-  let inside = false;
-  for (let i = 0, j = pts.length - 2; i < pts.length; j = i, i += 2) {
-    const xi = pts[i];
-    const yi = pts[i + 1];
-    const xj = pts[j];
-    const yj = pts[j + 1];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-const isLand = (lon, lat) => !inRing(lon, lat, CASPIAN) && LAND.some((p) => lon >= p.x0 && lon <= p.x1 && lat >= p.y0 && lat <= p.y1 && inRing(lon, lat, p.pts));
-
-/* name, country code, lon, lat */
-const CITIES = [
-  ["São Paulo", "BR", -46.6, -23.5], ["New York", "US", -74, 40.7], ["San Francisco", "US", -122.4, 37.8],
-  ["Toronto", "CA", -79.4, 43.7], ["Mexico City", "MX", -99.1, 19.4], ["Buenos Aires", "AR", -58.4, -34.6],
-  ["London", "GB", -0.1, 51.5], ["Madrid", "ES", -3.7, 40.4], ["Stockholm", "SE", 18.1, 59.3],
-  ["Istanbul", "TR", 29, 41], ["Moscow", "RU", 37.6, 55.8], ["Lagos", "NG", 3.4, 6.5],
-  ["Johannesburg", "ZA", 28, -26.2], ["Cairo", "EG", 31.2, 30], ["Dubai", "AE", 55.3, 25.2],
-  ["Mumbai", "IN", 72.9, 19.1], ["Jakarta", "ID", 106.8, -6.2], ["Hong Kong", "HK", 114.2, 22.3],
-  ["Beijing", "CN", 116.4, 39.9], ["Seoul", "KR", 127, 37.6], ["Tokyo", "JP", 139.7, 35.7],
-  ["Sydney", "AU", 151.2, -33.9], ["Los Angeles", "US", -118.2, 34], ["Nairobi", "KE", 36.8, -1.3],
-];
-const dotCache = {};
-
-function initSOC(sc) {
-  const sec = $("#soc");
-  const cv = $("#map");
-  if (!sec || !cv) return;
-  const ctx = cv.getContext("2d");
-  const base = document.createElement("canvas");
-  const bctx = base.getContext("2d");
-  const feed = $("#feed");
-  const blockedEl = $("#blocked");
-  const epsEl = $("#eps");
-  const spark = $("#spark");
-  const sctx = spark.getContext("2d");
-  const C = S.C;
-  const LAT_T = 78;
-  const LAT_B = -56;
-  const home = (S.data.soc && S.data.soc.home) || { label: "SOC", lon: 10.18, lat: 36.81 };
-  const SITES = [
-    { label: home.label || "SOC", lon: +home.lon, lat: +home.lat },
-    { label: "us-east", lon: -77.5, lat: 38.9 },
-    { label: "ap-south", lon: 103.8, lat: 1.35 },
-  ];
-  const VECTORS = [
-    { label: "SSH brute-force", msg: "SSH brute-force", n: 412, w: 5 },
-    { label: "Port scan", msg: "Port scan (SYN, 1,024 ports)", n: 351, w: 4 },
-    { label: "SQL injection", msg: "SQL injection attempt on /api/login", n: 268, w: 3 },
-    { label: "Credential stuffing", msg: "Credential stuffing on the VPN portal", n: 190, w: 2 },
-    { label: "C2 beacon", msg: "Malware C2 beacon", n: 74, w: 1 },
-  ];
-  let W = 0;
-  let H = 0;
-  let running = false;
-  let onScreen = false;
-  let raf = 0;
-  let tPrev = 0;
-  let nextSpawn = 300;
-  let secAcc = 0;
-  let burst = 0;
-  let arcs = [];
-  let rips = [];
-  let blocked = 1284019 + ((Math.random() * 900) | 0);
-  const vals = Array.from({ length: 48 }, (_, i) => Math.round(760 + Math.sin(i / 3.1) * 70 + rand(-60, 90)));
-  const X = (lon) => ((lon + 180) / 360) * W;
-  const Y = (lat) => ((LAT_T - lat) / (LAT_T - LAT_B)) * H;
-  feed.innerHTML = "";
-  $("#vecs").innerHTML = "";
-  S.soc.recent = [];
-
-  function landDots(step) {
-    if (dotCache[step]) return dotCache[step];
-    const out = [];
-    let row = 0;
-    for (let lat = LAT_T - step / 2; lat > LAT_B; lat -= step, row++) {
-      for (let lon = -180 + step * (row % 2 ? 0.75 : 0.25); lon < 180; lon += step) if (isLand(lon, lat)) out.push(lon, lat);
-    }
-    return (dotCache[step] = out);
-  }
-  function paintBase() {
-    const step = W < 420 ? 4 : W < 720 ? 3 : 2.4;
-    const pts = landDots(step);
-    const r = clamp((W / (360 / step)) * 0.27, 0.7, 1.7);
-    bctx.clearRect(0, 0, W, H);
-    bctx.strokeStyle = rgb(C.accent, 0.06);
-    bctx.lineWidth = 1;
-    bctx.beginPath();
-    for (let lon = -150; lon < 180; lon += 30) {
-      bctx.moveTo(X(lon), 0);
-      bctx.lineTo(X(lon), H);
-    }
-    for (let lat = 60; lat > LAT_B; lat -= 30) {
-      bctx.moveTo(0, Y(lat));
-      bctx.lineTo(W, Y(lat));
-    }
-    bctx.stroke();
-    bctx.fillStyle = rgb(C.accent, 0.42);
-    bctx.beginPath();
-    for (let i = 0; i < pts.length; i += 2) {
-      const x = X(pts[i]);
-      const y = Y(pts[i + 1]);
-      bctx.moveTo(x + r, y);
-      bctx.arc(x, y, r, 0, 6.283);
-    }
-    bctx.fill();
-  }
-  function size() {
-    const r = cv.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width;
-    H = r.height;
-    for (const c of [cv, base]) {
-      c.width = Math.round(W * dpr);
-      c.height = Math.round(H * dpr);
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paintBase();
-    const sr = spark.getBoundingClientRect();
-    spark.width = Math.round(sr.width * dpr);
-    spark.height = Math.round(sr.height * dpr);
-    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawSpark();
-    paint(performance.now());
-  }
-  function curve(a) {
-    const x1 = X(a.s[2]);
-    const y1 = Y(a.s[3]);
-    const x2 = X(a.d.lon);
-    const y2 = Y(a.d.lat);
-    const d = Math.hypot(x2 - x1, y2 - y1);
-    return { x1, y1, x2, y2, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2 - d * 0.3 };
-  }
-  function drawArc(a, from, to, alpha) {
-    const q = curve(a);
-    const N = 18;
-    let px = 0;
-    let py = 0;
-    for (let i = 0; i <= N; i++) {
-      const t = from + ((to - from) * i) / N;
-      const u = 1 - t;
-      const x = u * u * q.x1 + 2 * u * t * q.cx + t * t * q.x2;
-      const y = u * u * q.y1 + 2 * u * t * q.cy + t * t * q.y2;
-      if (i) {
-        ctx.strokeStyle = rgb(C.alert, alpha * (0.06 + (0.9 * i) / N));
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-      }
-      px = x;
-      py = y;
-    }
-    return [px, py];
-  }
-  function paint(t) {
-    if (!W) return;
-    ctx.clearRect(0, 0, W, H);
-    ctx.drawImage(base, 0, 0, W, H);
-    ctx.lineWidth = 1.3;
-    for (const a of arcs) {
-      const head = Math.min(1, a.t);
-      const tail = S.reduced ? 0 : Math.max(0, a.t - 0.45);
-      const [hx, hy] = drawArc(a, tail, head, S.reduced ? 0.55 : 1);
-      if (a.t < 1) {
-        ctx.fillStyle = rgb(C.alert, 1);
-        ctx.beginPath();
-        ctx.arc(hx, hy, 2, 0, 6.283);
-        ctx.fill();
-      }
-    }
-    for (const r of rips) {
-      if (r.t < 0) continue;
-      ctx.strokeStyle = rgb(r.col, 1 - r.t);
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(X(r.lon), Y(r.lat), r.r0 + (r.r1 - r.r0) * r.t, 0, 6.283);
-      ctx.stroke();
-    }
-    ctx.font = `500 10px ${C.mono}`;
-    ctx.textBaseline = "middle";
-    SITES.forEach((s, i) => {
-      const x = X(s.lon);
-      const y = Y(s.lat);
-      const k = S.reduced ? 0.5 : (t / 1800 + i * 0.33) % 1;
-      ctx.strokeStyle = rgb(C.accent, 0.5 * (1 - k));
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(x, y, 4 + k * 12, 0, 6.283);
-      ctx.stroke();
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = rgb(C.accent, 1);
-      ctx.fillRect(-3, -3, 6, 6);
-      ctx.restore();
-      if (W > 460 || i === 0) {
-        const tw = ctx.measureText(s.label).width;
-        ctx.fillStyle = "rgb(5 7 10 / .78)";
-        ctx.fillRect(x + 8, y - 8, tw + 8, 16);
-        ctx.fillStyle = rgb(C.accent, 1);
-        ctx.fillText(s.label, x + 12, y + 0.5);
-      }
-    });
-  }
-  function drawSpark() {
-    const r = spark.getBoundingClientRect();
-    const w = r.width;
-    const h = r.height;
-    if (!w) return;
-    const lo = 500;
-    const hi = 1500;
-    const n = vals.length;
-    const px = (i) => (i / (n - 1)) * w;
-    const py = (v) => h - 4 - ((clamp(v, lo, hi) - lo) / (hi - lo)) * (h - 10);
-    sctx.clearRect(0, 0, w, h);
-    sctx.strokeStyle = rgb(C.accent, 0.1);
-    sctx.lineWidth = 1;
-    sctx.beginPath();
-    for (let g = 1; g <= 3; g++) {
-      const y = Math.round((h * g) / 4) + 0.5;
-      sctx.moveTo(0, y);
-      sctx.lineTo(w, y);
-    }
-    sctx.stroke();
-    sctx.beginPath();
-    vals.forEach((v, i) => (i ? sctx.lineTo(px(i), py(v)) : sctx.moveTo(px(i), py(v))));
-    sctx.strokeStyle = rgb(C.accent, 0.95);
-    sctx.lineWidth = 1.5;
-    sctx.lineJoin = "round";
-    sctx.stroke();
-    sctx.lineTo(w, h);
-    sctx.lineTo(0, h);
-    sctx.closePath();
-    const g = sctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, rgb(C.accent, 0.28));
-    g.addColorStop(1, rgb(C.accent, 0));
-    sctx.fillStyle = g;
-    sctx.fill();
-    sctx.fillStyle = rgb(C.accent, 1);
-    sctx.beginPath();
-    sctx.arc(w - 3, py(vals[n - 1]), 3, 0, 6.283);
-    sctx.fill();
-  }
-  function paintVectors() {
-    const max = Math.max(...VECTORS.map((v) => v.n));
-    const box = $("#vecs");
-    if (!box.children.length) {
-      box.innerHTML = VECTORS.map((v) => `<div class="vec"><span>${esc(v.label)}</span><div class="bar"><i></i></div><b></b></div>`).join("");
-    }
-    VECTORS.forEach((v, i) => {
-      const row = box.children[i];
-      $("i", row).style.setProperty("--v", (v.n / max).toFixed(3));
-      $("b", row).textContent = v.n.toLocaleString("en-US");
-    });
-  }
-  function log(kind, text, when) {
-    const tag = kind === "blocked" ? ["BLOCKED", "ok"] : kind === "flagged" ? ["FLAGGED", "warn"] : ["CRITICAL", "err"];
-    const li = document.createElement("li");
-    li.innerHTML = `<time>${when || nowTime()}</time><b class="${tag[1]}">[${tag[0]}]</b>${esc(text)}`;
-    feed.appendChild(li);
-    while (feed.children.length > 14) feed.firstElementChild.remove();
-    S.soc.recent.push(`[${tag[0]}] ${text}`);
-    if (S.soc.recent.length > 6) S.soc.recent.shift();
-  }
-  S.soc.log = (kind, text) => {
-    log(kind, text);
-    if (kind === "blocked") {
-      blocked++;
-      blockedEl.textContent = blocked.toLocaleString("en-US");
-    }
-  };
-  function makeEvent() {
-    const src = pick(CITIES);
-    const site = Math.random() < 0.65 ? SITES[0] : pick(SITES);
-    let roll = Math.random() * 15;
-    let v = VECTORS[0];
-    for (const c of VECTORS) {
-      if ((roll -= c.w) <= 0) {
-        v = c;
-        break;
-      }
-    }
-    const k = Math.random();
-    return { s: src, d: site, v, kind: k < 0.8 ? "blocked" : k < 0.95 ? "flagged" : "critical", t: 0, dur: 0 };
-  }
-  function describe(a) {
-    const ip = `${pick([185, 45, 103, 91, 193, 212, 5, 77, 141, 198])}.${(Math.random() * 254 + 1) | 0}.x.x`;
-    const tail = a.kind === "flagged" ? ", rate-limited" : a.kind === "critical" ? ", host isolated" : "";
-    return `${a.v.msg} from ${ip} (${a.s[0]}, ${a.s[1]})${tail}`;
-  }
-  function land(a) {
-    if (a.kind === "blocked") {
-      blocked += 1 + ((Math.random() * 6) | 0);
-      blockedEl.textContent = blocked.toLocaleString("en-US");
-    }
-    log(a.kind, describe(a));
-    a.v.n++;
-    burst++;
-    paintVectors();
-    const col = a.kind === "blocked" ? C.accent : a.kind === "flagged" ? C.accent2 : C.alert;
-    rips.push({ lon: a.d.lon, lat: a.d.lat, t: 0, dur: 750, r0: 3, r1: 20, col });
-    if (a.kind === "critical") rips.push({ lon: a.d.lon, lat: a.d.lat, t: -0.3, dur: 750, r0: 3, r1: 30, col });
-  }
-  function spawn() {
-    const a = makeEvent();
-    if (Math.abs(a.s[2] - a.d.lon) < 8 && Math.abs(a.s[3] - a.d.lat) < 8) return;
-    const q = curve(a);
-    a.dur = clamp(Math.hypot(q.x2 - q.x1, q.y2 - q.y1) * 4.2, 1100, 2400);
-    arcs.push(a);
-    rips.push({ lon: a.s[2], lat: a.s[3], t: 0, dur: 500, r0: 1, r1: 8, col: C.alert });
-  }
-  function tick(t) {
-    if (!sc.alive) return;
-    raf = requestAnimationFrame(tick);
-    const dt = Math.min(60, t - (tPrev || t));
-    tPrev = t;
-    if ((nextSpawn -= dt) <= 0) {
-      if (arcs.length < 7) spawn();
-      nextSpawn = rand(450, 1250);
-    }
-    if ((secAcc += dt) >= 1000) {
-      secAcc = 0;
-      const v = Math.round(760 + rand(-110, 130) + burst * 95);
-      burst = 0;
-      vals.push(v);
-      vals.shift();
-      epsEl.textContent = v.toLocaleString("en-US");
-      drawSpark();
-    }
-    for (const a of arcs) {
-      const was = a.t;
-      a.t += dt / a.dur;
-      if (was < 1 && a.t >= 1) land(a);
-    }
-    arcs = arcs.filter((a) => a.t < 1.45);
-    for (const r of rips) r.t += dt / r.dur;
-    rips = rips.filter((r) => r.t < 1);
-    paint(t);
-  }
-  function sync() {
-    const want = onScreen && !document.hidden && !S.reduced && sc.alive;
-    if (want && !running) {
-      running = true;
-      tPrev = 0;
-      raf = requestAnimationFrame(tick);
-    } else if (!want && running) {
-      running = false;
-      cancelAnimationFrame(raf);
-    }
-  }
-
-  /* A realistic resting state before anything moves */
-  blockedEl.textContent = blocked.toLocaleString("en-US");
-  epsEl.textContent = vals[vals.length - 1].toLocaleString("en-US");
-  paintVectors();
-  const now = Date.now();
-  for (let i = 7; i >= 0; i--) {
-    const a = makeEvent();
-    log(a.kind, describe(a), nowTime(new Date(now - i * 4200 - 1500)));
-  }
-  if (S.reduced) {
-    arcs = Array.from({ length: 6 }, makeEvent).filter((a) => Math.abs(a.s[2] - a.d.lon) > 8);
-    arcs.forEach((a) => {
-      a.t = 1;
-    });
-  }
-
-  if ("ResizeObserver" in window) sc.observe(new ResizeObserver(size)).observe(cv);
-  else sc.on(window, "resize", size);
-  if ("IntersectionObserver" in window)
-    sc.observe(
-      new IntersectionObserver(
-        (es) => {
-          onScreen = es[0].isIntersecting;
-          sync();
-        },
-        { rootMargin: "100px" },
-      ),
-    ).observe(sec);
-  else onScreen = true;
-  sc.on(document, "visibilitychange", sync);
-  const repaint = () => {
-    if (W) {
-      paintBase();
-      drawSpark();
-      paint(performance.now());
-    }
-  };
-  S.themeListeners.add(repaint);
-  sc.defer(() => {
-    S.themeListeners.delete(repaint);
-    cancelAnimationFrame(raf);
-    running = false;
-    S.soc.log = () => {};
-    S.soc.recent = [];
-  });
-  size();
-  sync();
-}
-
 /* ───────────────────────── 12. FILTERS: CASE FILES AND POSTS ───────────────────────── */
 function initFilterSet(sc, { group, grid, itemSelector, search, stackChip, countEl, emptyEl, readUrl }) {
   if (!group || !grid) return;
@@ -2681,7 +2212,6 @@ export function startPage(options) {
   run(initSpy);
   run(initHero);
   run(initSkills);
-  run(initSOC);
   run(initCaseGrid);
   run(initLog);
   run(initBadges);

@@ -8,7 +8,6 @@ import { ContactSection } from "@/components/home/contact";
 import { HeroSection } from "@/components/home/hero";
 import { ResearchSection } from "@/components/home/research";
 import { SkillsSection } from "@/components/home/skills";
-import { SocSection } from "@/components/home/soc";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { languages } from "@/data/languages";
@@ -47,7 +46,6 @@ export default function HomePage() {
       <AboutSection />
       <ResearchSection />
       <SkillsSection />
-      <SocSection />
       <CaseFilesSection />
       <CareerLogSection />
       <BadgesSection />

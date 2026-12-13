@@ -401,12 +401,11 @@ export interface ConsoleData {
   contact: { email: string; linkedin: string; github: string };
   resumeUrl: string;
   sections: { id: string; label: string }[];
-  soc: { home: { label: string; lon: number; lat: number }; uptime: string; responseTime: string };
   flagBase64: string;
   boot: string[];
 }
 
-export const HOME_SECTIONS = ["about", "research", "skills", "soc", "projects", "experience", "certs", "community", "contact"] as const;
+export const HOME_SECTIONS = ["about", "research", "skills", "projects", "experience", "certs", "community", "contact"] as const;
 
 function segmentText(segments: Segment[]): string {
   return segments.map((segment) => (typeof segment === "string" ? segment : segment.text)).join("");
@@ -441,7 +440,6 @@ export function consoleData(): ConsoleData {
     contact: { email: profile.email, linkedin: linkedIn?.href ?? "", github: gitHub?.href ?? "" },
     resumeUrl: "/cv.pdf",
     sections: HOME_SECTIONS.map((id) => ({ id, label: sectionCopy[id]?.title ?? id })),
-    soc: { home: consoleCopy.soc.home, uptime: consoleCopy.soc.uptime, responseTime: consoleCopy.soc.responseTime },
     flagBase64: consoleCopy.flagBase64,
     boot: [...consoleCopy.boot, `Identity verified: ${profile.name}`],
   };
