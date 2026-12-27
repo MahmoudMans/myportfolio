@@ -179,7 +179,7 @@ export const ui = {
     earlierSteps: "earlier steps, from",
   },
   contact: {
-    headline: "Looking for a research intern, a thesis student or someone to build your app?",
+    headline: "Looking for a research intern, an AI and security engineer, or someone to build your app?",
     findMe: "Find me on",
   },
   actions: {

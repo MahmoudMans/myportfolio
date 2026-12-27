@@ -3,32 +3,32 @@ import type { Profile } from "@/types";
 export const profile: Profile = {
   name: "Mahmoud Mansouri",
   initials: "MM",
-  role: "Software engineer",
-  headline: "Software engineer and Master's student in cybersecurity.",
+  role: "AI & software engineer",
+  headline: "AI & software engineer and Master's student in cybersecurity.",
   tagline:
-    "Currently a cybersecurity intern at NoBreach. I'm interested in software security, vulnerability discovery, systems security and AI-assisted cybersecurity.",
+    "Currently a cybersecurity intern at NoBreach. I build local-first AI systems, agentic RAG workflows and secure software, focused on applied AI, software security, vulnerability discovery and AI-assisted cybersecurity.",
   bio: [
-    "I am a software engineer and a Master's student in Cybersecurity at Université Internationale de Tunis (UIT). I am currently a cybersecurity intern at NoBreach, building on experience in both software development and security.",
-    "My interests are software security, vulnerability discovery, systems security and AI-assisted cybersecurity. I am looking for a research internship or a Master's thesis as a pathway toward a PhD in cybersecurity, and I am also open to building web and mobile apps for teams and businesses that need one.",
-    "Outside work and study, I co-organize Google Developer Groups Carthage, where I help run DevFest, Google I/O Extended and International Women's Day events. I am also a certified AWS Cloud Practitioner and Professional Scrum Master.",
+    "I am a software and AI engineer and a Master's student in Cybersecurity at Université Internationale de Tunis (UIT), currently working as a cybersecurity intern at NoBreach. My work sits at the intersection of applied AI, cybersecurity and full-stack software engineering.",
+    "I build privacy-first local AI systems—spanning agentic RAG, tool-using agents, offline speech and OCR pipelines, and grounded LLM verification—alongside security engineering in software security, vulnerability discovery, cryptographic vaults and systems security. I am looking for a research internship or a Master's thesis as a pathway toward a PhD in cybersecurity, and I am also open to building AI, web and mobile applications.",
+    "Outside work and study, I co-organize Google Developer Groups Carthage, where I help run DevFest, Google I/O Extended and International Women's Day events. I hold 10 verified IBM Generative and Agentic AI certificates on edX, along with AWS Cloud Practitioner and Professional Scrum Master certifications.",
   ],
   focus: [
     {
-      icon: "web",
-      title: "Software development",
-      body: "Full-stack web and mobile applications, mostly with Spring Boot and Next.js: TenderPilot and ProcureIQ for procurement, TerraScope for disaster response, VentureScope for startup finance, BuildFlow and BuildSight for construction, Economofar, an iPhone app for receipts and budgets, Smart-Dépannage, a home-repair dispatch platform with a phone app for technicians, and a program management system with mobile and web apps.",
-      tools: ["Java", "Spring Boot", "Next.js", "React", "PostgreSQL", "React Native", "SwiftUI"],
+      icon: "ai",
+      title: "Applied AI & local LLMs",
+      body: "Local-first generative and agentic AI systems—grounded RAG, tool-using agents, PyTorch/Transformers fine-tuning, and offline OCR and speech pipelines—built in projects like CodeExplainer, LocalRAG, CorridorOS Local, Wraqi Local, DwaFinder and CarnetVoice.",
+      tools: ["Python", "Ollama", "WebLLM", "PyTorch", "LangGraph", "Orama", "OpenCV"],
     },
     {
       icon: "security",
-      title: "Security",
-      body: "Cybersecurity intern at NoBreach, with a focus on software security, vulnerability discovery and systems security. I also built FinCrime Graph, an anti-money-laundering platform with tamper-evident audit trails.",
+      title: "Cybersecurity",
+      body: "Cybersecurity intern at NoBreach focused on software security, vulnerability discovery, systems security and AI-assisted defense—backed by air-gapped SQLCipher vaults, prompt-injection hardening, Ed25519 verification and FinCrime Graph tamper-evident audit trails.",
     },
     {
-      icon: "ai",
-      title: "AI-assisted cybersecurity",
-      body: "Machine learning applied to security, such as an AI-based antivirus that identifies malware from the features of executable files.",
-      tools: ["Python", "scikit-learn", "C++", "Qt"],
+      icon: "web",
+      title: "Software engineering",
+      body: "Full-stack web, mobile and offline-first PWA products for Tunisian-market and enterprise workflows, mostly with Python/FastAPI, Java/Spring Boot, Next.js, React and TypeScript.",
+      tools: ["FastAPI", "Spring Boot", "Next.js", "React", "TypeScript", "PostgreSQL", "SQLite"],
     },
   ],
   location: "Tunisia",
@@ -43,8 +43,8 @@ export const profile: Profile = {
   languagesSpoken: ["Arabic", "French", "English"],
   availability: {
     status: "open-to-work",
-    label: "Open to research and app projects",
-    detail: "Research, thesis or app development",
+    label: "Open to research, AI & app projects",
+    detail: "Research, thesis, AI or app development",
   },
   socials: [
     {

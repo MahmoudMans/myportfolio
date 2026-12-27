@@ -19,8 +19,8 @@ export const research: ResearchData = {
     },
     {
       icon: "ai",
-      title: "AI-assisted cybersecurity",
-      body: "Using machine learning to detect threats, the direction of my AI-based antivirus project.",
+      title: "AI & AI-assisted cybersecurity",
+      body: "Applying grounded LLMs, agentic workflows and machine learning to security—from local-first code auditing and prompt-injection defense to static malware classification.",
     },
   ],
   experience: {
@@ -31,6 +31,6 @@ export const research: ResearchData = {
   },
   goal: {
     title: "Looking for a research internship or a Master's thesis",
-    body: "I want to work on cybersecurity research as a pathway toward a PhD. If your lab or team has a topic in software, systems or AI-assisted security, I would like to hear about it.",
+    body: "I want to work on cybersecurity and AI security research as a pathway toward a PhD. If your lab or team has a topic in software, systems or AI-assisted security, I would like to hear about it.",
   },
 };

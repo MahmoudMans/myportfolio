@@ -38,7 +38,7 @@ export function AboutSection() {
               </div>
               <div>
                 <p className="id-name">{profile.name}</p>
-                <p className="id-role">uid=1000({HANDLE}) groups=security,research,dev</p>
+                <p className="id-role">uid=1000({HANDLE}) groups=ai,security,research,dev</p>
               </div>
             </div>
             <dl className="id-rows">

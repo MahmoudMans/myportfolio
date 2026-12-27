@@ -1,27 +1,27 @@
 import type { NowData } from "@/types";
 
 export const now: NowData = {
-  lastUpdated: "2026-11-03",
+  lastUpdated: "2026-12-27",
   items: [
     {
       icon: "working",
       label: "Working on",
-      text: "A cybersecurity internship at NoBreach, since May 2026.",
+      text: "A cybersecurity internship at NoBreach (since May 2026), alongside local-first AI and Tunisian-market security products.",
     },
     {
       icon: "studying",
       label: "Studying",
-      text: "A Master's degree in Cybersecurity at Université Internationale de Tunis (UIT).",
+      text: "A Master's degree in Cybersecurity at Université Internationale de Tunis (UIT), backed by 10 IBM Generative & Agentic AI certificates.",
     },
     {
       icon: "interests",
       label: "Interested in",
-      text: "Software security, vulnerability discovery, systems security and AI-assisted cybersecurity.",
+      text: "Applied AI, local LLMs and agentic RAG, software security, vulnerability discovery, systems security and AI-assisted cybersecurity.",
     },
     {
       icon: "looking",
       label: "Looking for",
-      text: "A research internship or a Master's thesis, as a pathway toward a PhD in cybersecurity. I am also open to building web and mobile apps.",
+      text: "A research internship or a Master's thesis toward a PhD in cybersecurity, and AI, web or mobile engineering projects.",
     },
   ],
 };

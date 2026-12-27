@@ -10,10 +10,11 @@ export interface ConsoleSectionCopy {
 export const consoleCopy = {
   handle: "mahmoud",
   titles: [
-    "Software engineer",
+    "AI & software engineer",
     "Master's student in cybersecurity",
     "Cybersecurity intern at NoBreach",
-    "Open to research and app projects",
+    "Building local AI & security systems",
+    "Open to research, AI & app projects",
   ],
   skipToContent: "Skip to content",
   backToTop: "Home",
@@ -48,7 +49,7 @@ export const consoleCopy = {
       id: "projects",
       cmd: "ls -la ~/projects",
       title: "Case files",
-      lede: "Selected work, filed as case reports. Open a case for the objective, approach, tools and results, or read the full case file.",
+      lede: "Selected work across applied AI, Tunisian-market products and cybersecurity, filed as case reports. Open a case for the objective, approach, tools and results, or read the full case file.",
     },
     experience: {
       id: "experience",
@@ -60,7 +61,7 @@ export const consoleCopy = {
       id: "certs",
       cmd: "ls ~/certs --verify",
       title: "Access badges",
-      lede: "Certifications, course certificates and recognition, issued as holographic access badges.",
+      lede: "Certifications, IBM Generative & Agentic AI course certificates and recognition, issued as holographic access badges.",
     },
     community: {
       id: "community",
@@ -72,7 +73,7 @@ export const consoleCopy = {
       id: "contact",
       cmd: "ssh -T secure-channel@mahmoud",
       title: "Establish encrypted connection",
-      lede: "Whether you have a research topic in cybersecurity or a web or mobile app to build, send a message through the form or use a direct line.",
+      lede: "Whether you have a research topic in cybersecurity, an AI engineering challenge, or a web or mobile app to build, send a message through the form or use a direct line.",
     },
   } satisfies Record<string, ConsoleSectionCopy>,
   pages: {
@@ -276,7 +277,7 @@ export const consoleCopy = {
   radarAxes: {
     programming: "Languages",
     frameworks: "Frameworks",
-    data: "Data",
+    data: "AI & Data",
     databases: "Databases",
     other: "Infra",
   } as Record<string, string>,

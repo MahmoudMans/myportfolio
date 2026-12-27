@@ -2,7 +2,7 @@
 
 The source of my personal website: who I am, what I have built, my CV and what I share on LinkedIn.
 
-I am a software engineer and a Master's student in cybersecurity at Université Internationale de Tunis (UIT), currently a cybersecurity intern at NoBreach. I am looking for a research internship or a Master's thesis as a pathway toward a PhD in cybersecurity, and I am also open to building web and mobile apps.
+I am an AI and software engineer and a Master's student in cybersecurity at Université Internationale de Tunis (UIT), currently a cybersecurity intern at NoBreach. I build local-first AI systems, agentic RAG workflows, Tunisian-market products and security-focused software. I am looking for a research internship or a Master's thesis as a pathway toward a PhD in cybersecurity, and I am also open to building AI, web and mobile apps.
 
 <img src="docs/preview.webp" alt="The home page of the portfolio: a dark terminal-style screen with a file tree of the sections on the left, my name over an animated network, a typed headline, buttons to view projects, open the terminal and download the CV, and my location, role, studies and status" width="960">
 
@@ -11,7 +11,7 @@ I am a software engineer and a Master's student in cybersecurity at Université 
 | Page | What it shows |
 | --- | --- |
 | Home | An operator profile, research interests, a skill audit with the technologies my projects use most, featured case files, a career log, certifications as access badges, community work and a contact form |
-| `/projects` | 18 projects as case files, with search, category filters (Web, Mobile, AI, Security, DevOps) and a filter by technology, for example `/projects?stack=Spring%20Boot`. Each card opens a short case report |
+| `/projects` | 26 projects as case files, with search, category filters (Web, Mobile, AI, Security, DevOps) and a filter by technology, for example `/projects?stack=Spring%20Boot`. Each card opens a short case report |
 | `/projects/[slug]` | A full case file for each project: the problem, the approach, the engineering highlights, screenshots that open in a viewer, the stack, testing, results and related projects |
 | `/cv` | The full CV on one printable page: profile, experience, education, certifications, skills and languages |
 | `/cv.pdf` | The same CV as a two-page PDF, with a link to each selected project's case study, generated from the same data when the site is built |

@@ -4,7 +4,7 @@ export const sections = {
   about: {
     id: "about",
     title: "About",
-    intro: "Software engineer by training, heading into cybersecurity research.",
+    intro: "AI and software engineer, heading into cybersecurity research.",
   },
   now: {
     id: "now",
@@ -19,7 +19,7 @@ export const sections = {
   projects: {
     id: "projects",
     title: "Projects",
-    intro: "Personal projects across full-stack web, security, monitoring, machine learning and mobile.",
+    intro: "Personal projects across applied AI, Tunisian-market products, cybersecurity, DevOps, full-stack web and mobile.",
   },
   research: {
     id: "research",
@@ -34,7 +34,7 @@ export const sections = {
   certifications: {
     id: "certifications",
     title: "Certifications",
-    intro: "Certifications, course certificates, recognition and learning paths in networking, cloud and Agile delivery.",
+    intro: "Certifications and verified course certificates in Generative & Agentic AI, networking, cloud and Agile delivery.",
   },
   community: {
     id: "community",
@@ -59,14 +59,15 @@ export const sections = {
   contact: {
     id: "contact",
     title: "Contact",
-    intro: "Whether you have a research topic in cybersecurity or a web or mobile app to build, send me a message on LinkedIn. My code is on GitHub.",
+    intro: "Whether you have a research topic in cybersecurity, an AI project, or a web or mobile app to build, send me a message on LinkedIn. My code is on GitHub.",
   },
 } satisfies Record<string, SectionCopy>;
 
 export const pageCopy = {
   projects: {
     title: "Projects",
-    description: "Personal projects by Mahmoud Mansouri: full-stack platforms for procurement, finance, education, disaster response, construction and neighbors, plus work in security, monitoring and AI.",
+    description:
+      "Personal projects by Mahmoud Mansouri: local-first AI and agentic RAG systems, privacy-preserving Tunisian-market apps, cybersecurity platforms, monitoring tools and full-stack software.",
     intro: "Filter by type or search by name and technology. Each project has its own page.",
   },
   posts: {
