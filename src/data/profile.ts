@@ -16,7 +16,7 @@ export const profile: Profile = {
     {
       icon: "ai",
       title: "Applied AI & local LLMs",
-      body: "Local-first generative and agentic AI systems—grounded RAG, tool-using agents, PyTorch/Transformers fine-tuning, and offline OCR and speech pipelines—built in projects like CodeExplainer, LocalRAG, CorridorOS Local, Wraqi Local, DwaFinder and CarnetVoice.",
+      body: "Local-first generative, multimodal and agentic AI systems—grounded RAG, tool-using agents, PyTorch/Transformers fine-tuning, and offline OCR and speech pipelines—built in projects like CodeExplainer, Multimodal Studio, LocalRAG, CorridorOS Local, Wraqi Local, DwaFinder and CarnetVoice.",
       tools: ["Python", "Ollama", "WebLLM", "PyTorch", "LangGraph", "Orama", "OpenCV"],
     },
     {

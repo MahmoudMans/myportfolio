@@ -195,6 +195,193 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "browser-multimodal-analyzer",
+    title: "Multimodal Studio",
+    kind: "Personal project, zero-upload WebGPU multimodal workbench",
+    summary:
+      "A 100% client-side, zero-upload multimodal AI workbench running Gemma 4, Gemma 3n, and SmolVLM ONNX models directly in the browser via Transformers.js and ONNX Runtime WebGPU (with WASM fallback). Combines 9 Next.js App Router views, two Web Workers, Canvas 2D PII redaction, hybrid local RAG, 4 deterministic browser tools, and PBKDF2 + AES-GCM encrypted backups.",
+    description:
+      "Built with Next.js 16.5, React 19, TypeScript, Tailwind CSS v4, Transformers.js, PDF.js, and dual IndexedDB databases under COOP/COEP cross-origin isolation. Keeps images, PDFs, video keyframes, 16 kHz audio, and analysis history strictly on-device with offline PWA precaching and zero backend endpoints.",
+    features: [
+      "Zero-upload on-device inference via dedicated multimodal and embedding Web Workers running Gemma 4 E2B/E4B, Gemma 3n E2B, SmolVLM 500M, or custom Hugging Face ONNX checkpoints under COOP/COEP isolation",
+      "WebGPU adapter probing (shader-f16, maxBufferSize), automatic q4f16/q4 quantization, WASM CPU fallback, multi-turn past_key_values KV-cache reuse, streaming reasoning traces, and InterruptableStoppingCriteria",
+      "Rich multimodal intake: up to 6 images with Canvas 2D Annotator & PII Redactor (Blur PII, Blackout, OCR Enhance) and 50% Split Diff Lightbox, video keyframe + audio extraction, 16 kHz audio waveform, and local PDF.js rasterization",
+      "5 analysis modes (General, Strict JSON, UI/Code Audit, Verbatim ASR, Speech -> English), Gemma 4 <|channel>thought reasoning traces, visual JSON Schema builder with TypeScript/Zod/Pydantic codegen, and one-click Repair JSON",
+      "Hybrid local RAG (0.75 BM25-like IDF + 0.25 char-trigram overlap fused 0.68/0.32 with optional Xenova/all-MiniLM-L6-v2 embeddings) paired with 4 zero-eval local browser tools (calculate, crop_image_region, render_chart_svg, format_csv)",
+      "Batch Queue with Auto-PII preview redaction (CSV/JSONL/Markdown export), Multi-Step {{prev}} Pipeline Chainer with shareable zero-backend #recipe= hash URLs, and 3-probe WebGPU Benchmark + Prompt Regression Eval Lab",
+      "Dual IndexedDB persistence (multimodal-studio-db v2 + multimodal-studio-assets-db v1), Service Worker v4 precaching all 9 App Router routes, and Web Crypto PBKDF2-SHA256 (120k iters) + AES-GCM 256-bit .bma.enc encrypted vault backups",
+      "Spatial Glass UI across light/dark modes, 4 accent palettes (Indigo/Cyan, Emerald/Teal, Violet/Rose, Monochrome Ink), Zen Mode, and an accessible native <dialog> command palette",
+    ],
+    tags: ["AI", "Security", "Web"],
+    stack: ["Next.js", "React", "TypeScript", "WebGPU", "Transformers.js", "IndexedDB", "pdf.js", "Tailwind CSS", "PWA", "Playwright"],
+    cover: {
+      src: "/images/projects/browser-multimodal-analyzer/01-studio-workbench.webp",
+      alt: "Multimodal Studio workbench showing a locally synthesized incident telemetry PNG, 56-bar 16 kHz audio waveform, and live multimodal token budget composer",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/browser-multimodal-analyzer" }],
+    featured: true,
+    facts: [
+      { label: "Status", value: "Active, 0 backend endpoints" },
+      { label: "Scale", value: "9 routes, 2 Web Workers, 4 ONNX presets, 4 local tools" },
+      { label: "Tests", value: "70/70 Vitest unit tests and 23 Playwright E2E definitions" },
+    ],
+    caseStudy: {
+      problem: [
+        "Cloud multimodal AI tools force engineers and analysts to upload private screenshots, invoices, production logs, PDFs, and voice recordings to third-party servers—creating confidentiality risk, recurring token bills, and hard connectivity requirements.",
+        "Running multi-gigabyte ONNX vision-language models directly inside Next.js 16 browsers raises tough systems issues: Node-native addons breaking Turbopack/webpack bundles, COOP/COEP blocking CDN PDF workers, WebGPU buffer leaks on checkpoint swaps, and unredacted PII leaking into prompts or images.",
+        "Teams also want structured JSON outputs, reproducible local evaluations, visual diffs, and encrypted portable backups without maintaining a Python inference backend.",
+      ],
+      approach: [
+        "Multimodal Studio moves the entire pipeline into two isolated browser Web Workers under strict Cross-Origin-Opener-Policy (same-origin) and Cross-Origin-Embedder-Policy (require-corp), using ONNX Runtime WebGPU with automatic WASM CPU fallback and zero backend API routes.",
+        "Transformers.js Node addons (sharp, onnxruntime-node) are stripped via Turbopack and webpack aliasing, PDF.js runs from a same-origin synced /pdf.worker.min.mjs, and Service Worker v4 precaches all 9 App Router routes while leaving Hugging Face ONNX shards in Transformers.js Cache Storage.",
+        "Privacy controls combine ordered regex Auto-PII redaction on attached text logs and batch previews, manual Canvas 2D Blur PII / Blackout baking in RAM, and PBKDF2-SHA256 + AES-GCM 256-bit encrypted .bma.enc vault exports.",
+      ],
+      audience: [
+        { name: "Security-conscious engineers and SREs", detail: "Inspect incident dashboards, logs, and audio alerts locally with regex Auto-PII redaction and Canvas 2D image masking." },
+        { name: "Analysts and operations teams", detail: "Extract validated JSON/CSV from PDFs and invoices locally using editable schemas and TypeScript/Zod/Pydantic codegen." },
+        { name: "AI and frontend builders", detail: "Run local multimodal benchmarks, prompt regression evals, A/B diffs, and shareable #recipe= hash workflows with zero server state." },
+      ],
+      highlights: [
+        {
+          title: "Off-thread WebGPU runtime, Strict JSON, and reasoning traces",
+          body: [
+            "The dedicated multimodal worker probes WebGPU (shader-f16, maxBufferSize), disposes prior sessions cleanly before switching presets, reuses past_key_values across multi-turn follow-ups when safe, and dynamically scales vision token budgets (70 to 560 soft tokens).",
+            "An incremental stream parser splits Gemma 4 <|channel>thought reasoning blocks from final answers without flashing raw tags, while Strict JSON mode validates outputs locally with one-click Repair JSON and live Zod/TypeScript/Pydantic codegen. (Displayed run outputs and metrics in UI captures reflect seeded illustrative IndexedDB fixtures.)",
+          ],
+          image: {
+            src: "/images/projects/browser-multimodal-analyzer/02-strict-json-reasoning.webp",
+            alt: "Studio analysis feed showing an expandable Gemma 4 Reasoning Trace, Local Tools badge, RAG source chip, Valid JSON indicator, and inline Zod schema codegen drawer",
+            caption: "Gemma 4 reasoning trace, local tool/RAG badges, Strict JSON validation, and live Zod codegen.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Canvas 2D PII redactor, OCR Enhance, and Split Diff Lightbox",
+          body: [
+            "Before an image ever reaches the local vision encoder, users can crop, annotate (Box, Arrow, Pen), apply one-click OCR contrast enhancement, or bake permanent pixelation (Blur PII) and Blackout masks directly inside client RAM.",
+            "Attaching multiple screenshots unlocks an interactive dark-canvas Image Lightbox with 50% Split Diff curtain scrubbing, Onion Skin, Side-by-Side view, and Fit/100% zoom for visual UI QA.",
+          ],
+          image: {
+            src: "/images/projects/browser-multimodal-analyzer/03-image-editor-pii.webp",
+            alt: "Canvas 2D image annotation modal editing a local invoice sample with Box, Arrow, Pen, Crop, Blur PII, Blackout, and OCR Enhance controls",
+            caption: "In-RAM Canvas 2D annotator with Blur PII, Blackout masking, and one-click OCR Enhance.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "COOP/COEP isolation and live Air-Gap Privacy Audit",
+          body: [
+            "Global COOP/COEP headers enable crossOriginIsolated SharedArrayBuffer execution for multi-threaded ONNX WASM fallback alongside WebGPU, while Service Worker v4 (multimodal-studio-shell-v4) precaches all 9 routes without intercepting cross-origin weight fetches.",
+            "The /guide Air-Gap Privacy Audit inspects live browser isolation, WebGPU status, Service Worker shell readiness, cached ONNX shards, and navigator.storage.persist(), paired with 5 synthetic offline playground scenarios.",
+          ],
+          image: {
+            src: "/images/projects/browser-multimodal-analyzer/04-airgap-audit.webp",
+            alt: "Guide and Air-Gap Privacy Audit page checking COOP/COEP isolation, Service Worker shell cache, ONNX shards, and 5 offline playground scenarios",
+            caption: "Live Flight Mode / Air-Gap Privacy Audit verifying COOP/COEP isolation, PWA shell, and offline scenarios.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Web Crypto AES-GCM encrypted vault and zero-eval tools",
+          body: [
+            "Sessions and prompt templates from multimodal-studio-db v2 export into self-contained .bma.enc envelopes encrypted client-side via SubtleCrypto PBKDF2-SHA256 (120,000 iterations, 16-byte random salt) and 256-bit AES-GCM (12-byte random IV), alongside an optional salted SHA-256 local vault lock hash.",
+            "Inside Studio, a bounded 3-round browser tool loop executes 4 zero-eval deterministic tools—recursive-descent math/unit calculator, Canvas 2D zoom-cropper, XML-escaped inline SVG charts, and RFC CSV formatting—fused with hybrid BM25 + MiniLM local RAG.",
+          ],
+          image: {
+            src: "/images/projects/browser-multimodal-analyzer/05-aes-gcm-vault.webp",
+            alt: "Settings Encrypted Local Vault panel showing PBKDF2-SHA256 AES-GCM .bma.enc backup export/import, optional vault lock hash, and granular storage resets",
+            caption: "Client-side PBKDF2-SHA256 (120k iters) + AES-GCM 256-bit encrypted .bma.enc vault backups.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Frontend", tech: "Next.js 16.5.0 (App Router, 9 routes), React 19.3.1, TypeScript 5, Tailwind CSS v4, Spatial Glass tokens (4 accent palettes), native <dialog> command palette" },
+        { layer: "On-device AI", tech: "@huggingface/transformers ^4.3.2, ONNX Runtime Web (WebGPU / WASM fallback), Gemma 4 E2B/E4B, Gemma 3n E2B, SmolVLM 500M, Xenova/all-MiniLM-L6-v2, 2 Web Workers" },
+        { layer: "Media and tools", tech: "PDF.js ^6.5.438 (/pdf.worker.min.mjs), Canvas 2D PII editor, Web Audio 16 kHz mono resampling, Web Speech dictation/TTS, 4 zero-eval local browser tools" },
+        { layer: "Storage and security", tech: "Dual IndexedDB stores, Service Worker v4 PWA, Cache Storage API, COOP/COEP headers, PBKDF2-SHA256 + AES-GCM .bma.enc backups, regex Auto-PII redaction" },
+        { layer: "Testing", tech: "Vitest 5.1.2 (17 test files, 70/70 passing tests), Playwright 1.65.2 (23 E2E smoke test definitions), ESLint 10" },
+      ],
+      diagram: [
+        "Browser Main Thread (Next.js 16 App Router, 9 Routes, COOP/COEP crossOriginIsolated)",
+        " |- Pre-Processors: Canvas 2D PII Editor | PDF.js | 16 kHz Audio | Regex PII | 4 Local Tools",
+        " |- Worker 1 (multimodal): Transformers.js ONNX (WebGPU / WASM) + KV-Cache + Thought Parser",
+        " |- Worker 2 (embedding): Xenova/all-MiniLM-L6-v2 (q8) -> Hybrid BM25 + Cosine RAG",
+        " |- Crypto Vault: Web Crypto PBKDF2-SHA256 (120k) + AES-GCM 256-bit (.bma.enc)",
+        " '-> Local Storage: 2 IndexedDB DBs + Cache Storage (ONNX shards) + Service Worker v4",
+      ],
+      testing: [
+        "17/17 Vitest suites (70/70 unit tests) executed and passing across audio resampling, video frame math, PDF ranges, Gemma 4 thinking-tag streaming, JSON Schema/codegen, #recipe= hashing, hybrid RAG, zero-eval tools, Web Crypto vault, and PII regex ordering.",
+        "23 Playwright E2E smoke test definitions in tests/e2e/studio.spec.ts covering COOP/COEP isolation, PDF.js rasterization, WebM keyframe extraction, IndexedDB persistence, Zen Mode, PII Guard, Command Palette, and #recipe= hydration.",
+      ],
+      results: [
+        "Zero backend endpoints across all 9 App Router routes, 4 curated ONNX presets + BYO Hugging Face validation, and 5 offline playground bundles.",
+        "Clean Turbopack + webpack bundling of @huggingface/transformers without Node-native sharp/onnxruntime-node failures.",
+        "Full offline PWA precaching (Service Worker v4) with zero-backend #recipe= URL sharing and AES-GCM encrypted workspace backups.",
+      ],
+      next: [
+        "Expand encrypted .bma.enc vault exports to optionally bundle IndexedDB media blobs and RAG chunks with streaming zip compression.",
+        "Automated WebGPU hardware benchmark suite comparing q4f16 vs q4 throughput across desktop and mobile GPUs.",
+        "Multi-step /batch pipeline live execution directly inside Studio alongside the existing step-1 launcher and #recipe= export.",
+      ],
+      learned: [
+        "Gating localStorage persistence behind an explicit hydration ref prevents React mount effects from clobbering saved settings or URL/hash deep links.",
+        "Combining strict COOP/COEP headers with a same-origin synced pdf.worker.min.mjs and a Service Worker that skips cross-origin weight fetches keeps offline PWAs and Transformers.js caches cleanly decoupled.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/browser-multimodal-analyzer/06-home-dark.webp",
+        alt: "Multimodal Studio dark-mode Spatial Glass home command center showing the prism hero and four local readiness diagnostic cards",
+        caption: "Spatial Glass dark-mode Command Center (#070912) with live WebGPU, cache, and IndexedDB diagnostics.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/browser-multimodal-analyzer/07-split-diff-lightbox.webp",
+        alt: "Dark-mode interactive Split Diff Lightbox comparing before and after UI screenshots with a 50% cyan curtain slider",
+        caption: "Interactive 50% Split Diff Lightbox comparing ui-before.png and ui-after.png client-side.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/browser-multimodal-analyzer/08-split-reader-pii.webp",
+        alt: "Studio Pinned Reference Reader applying live regex Auto-PII redaction to IPs, emails, phones, and API keys in a log file",
+        caption: "Pinned Reference Reader masking IPs, emails, phones, and API keys before prompt assembly.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/browser-multimodal-analyzer/09-models-hardware.webp",
+        alt: "Models and Hardware Diagnostics page displaying COOP/COEP isolation status, WASM fallback reporting, and the 4-preset ONNX catalog",
+        caption: "Live WebGPU/COOP-COEP hardware probe and 4-preset ONNX model catalog.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/browser-multimodal-analyzer/10-workflows-schema-builder.webp",
+        alt: "Workflows page displaying JSON Schema preset TypeScript codegen, the 4 zero-network browser tools, and the visual schema builder",
+        caption: "JSON Schema TypeScript/Zod/Pydantic codegen, 4 local browser tools, and no-code schema builder.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/browser-multimodal-analyzer/11-batch-pipeline-chainer.webp",
+        alt: "Multi-Step Pipeline Chainer linking Invoice OCR, tool-assisted total auditing, and CSV formatting via {{prev}} placeholders",
+        caption: "Multi-step {{prev}} Pipeline Chainer exporting zero-backend #recipe= shareable prompt URLs.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
     slug: "localrag",
     title: "LocalRAG",
     kind: "Personal project, in-browser WebGPU AI workspace",
@@ -4567,7 +4754,7 @@ export const projects: Project[] = [
       height: 750,
     },
     links: [],
-    featured: true,
+    featured: false,
   },
   {
     slug: "program-management-system",

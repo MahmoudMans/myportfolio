@@ -11,7 +11,7 @@ I am an AI and software engineer and a Master's student in cybersecurity at Univ
 | Page | What it shows |
 | --- | --- |
 | Home | An operator profile, research interests, a skill audit with the technologies my projects use most, featured case files, a career log, certifications as access badges, community work and a contact form |
-| `/projects` | 26 projects as case files, with search, category filters (Web, Mobile, AI, Security, DevOps) and a filter by technology, for example `/projects?stack=Spring%20Boot`. Each card opens a short case report |
+| `/projects` | 27 projects as case files, with search, category filters (Web, Mobile, AI, Security, DevOps) and a filter by technology, for example `/projects?stack=Spring%20Boot`. Each card opens a short case report |
 | `/projects/[slug]` | A full case file for each project: the problem, the approach, the engineering highlights, screenshots that open in a viewer, the stack, testing, results and related projects |
 | `/cv` | The full CV on one printable page: profile, experience, education, certifications, skills and languages |
 | `/cv.pdf` | The same CV as a two-page PDF, with a link to each selected project's case study, generated from the same data when the site is built |
