@@ -11,6 +11,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "C#" },
       { name: "Java" },
       { name: "Python" },
+      { name: "Rust" },
       { name: "JavaScript" },
       { name: "TypeScript" },
       { name: "Go" },

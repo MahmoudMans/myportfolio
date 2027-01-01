@@ -168,7 +168,7 @@ export interface Experience {
   tools?: string[];
 }
 
-export type ProjectTag = "Web" | "Mobile" | "AI" | "Security" | "DevOps";
+export type ProjectTag = "Web" | "Mobile" | "AI" | "Security" | "DevOps" | "Systems";
 
 export interface ProjectFact {
   label: string;

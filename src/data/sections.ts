@@ -19,7 +19,7 @@ export const sections = {
   projects: {
     id: "projects",
     title: "Projects",
-    intro: "Personal projects across applied AI, Tunisian-market products, cybersecurity, DevOps, full-stack web and mobile.",
+    intro: "Personal projects across applied AI, Tunisian-market products, cybersecurity, Rust systems engineering, DevOps, full-stack web and mobile.",
   },
   research: {
     id: "research",
@@ -67,7 +67,7 @@ export const pageCopy = {
   projects: {
     title: "Projects",
     description:
-      "Personal projects by Mahmoud Mansouri: local-first AI and agentic RAG systems, privacy-preserving Tunisian-market apps, cybersecurity platforms, monitoring tools and full-stack software.",
+      "Personal projects by Mahmoud Mansouri: local-first AI and agentic RAG systems, Rust systems tools and inference engines, privacy-preserving Tunisian-market apps, cybersecurity platforms and full-stack software.",
     intro: "Filter by type or search by name and technology. Each project has its own page.",
   },
   posts: {

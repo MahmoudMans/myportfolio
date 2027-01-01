@@ -1,6 +1,6 @@
 import type { Project, ProjectTag } from "@/types";
 
-export const projectTags: ProjectTag[] = ["Web", "Mobile", "AI", "Security", "DevOps"];
+export const projectTags: ProjectTag[] = ["AI", "Security", "Systems", "Web", "Mobile", "DevOps"];
 
 export const projects: Project[] = [
   {
@@ -376,6 +376,194 @@ export const projects: Project[] = [
         src: "/images/projects/browser-multimodal-analyzer/11-batch-pipeline-chainer.webp",
         alt: "Multi-Step Pipeline Chainer linking Invoice OCR, tool-assisted total auditing, and CSV formatting via {{prev}} placeholders",
         caption: "Multi-step {{prev}} Pipeline Chainer exporting zero-backend #recipe= shareable prompt URLs.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
+    slug: "private-pdf-notes-rag",
+    title: "Private PDF & Notes RAG",
+    kind: "Personal project, zero-upload client-side RAG workbench",
+    summary:
+      "A 100% browser-resident, zero-upload PDF and notes RAG workbench powered by in-browser PostgreSQL + pgvector (PGlite), ONNX WASM embeddings, and four local inference backends (WebGPU WebLLM, loopback Ollama/LM Studio, Chrome Gemini Nano, or zero-VRAM retrieval). Ships 14 routes under COOP/COEP isolation, PDF bounding-box inspection, AES-256-GCM backups, and serverless WebRTC P2P sync.",
+    description:
+      "Built with Next.js 16.5, React 19, PGlite + pgvector in IndexedDB, Transformers.js ONNX WASM workers, and WebGPU WebLLM with Playwright-verified zero external network calls across all 14 routes. Parses 14 document, image, audio, and code formats strictly in browser memory with hybrid pgvector + dual GIN tsvector retrieval, cross-encoder reranking, 2D UMAP/t-SNE/PCA exploration, and PBKDF2 + AES-256-GCM .ragvault backups.",
+    features: [
+      "100% client-side execution under COOP/COEP cross-origin isolation (window.crossOriginIsolated === true), gated by Playwright E2E assertions confirming 0 external network requests across all 14 routes",
+      "In-browser PostgreSQL + pgvector (PGlite across 12 relational tables in IndexedDB) pairing exact cosine scans (<=>) with dual-dictionary (english + simple) GIN tsvector full-text search, Weighted/RRF fusion, MMR, and ONNX cross-encoder reranking",
+      "Four local inference backends: 12 WebGPU WebLLM presets (711 MB to 5.5 GB VRAM), loopback-guarded localhost Ollama/LM Studio/llama.cpp streaming, Chrome Built-in Gemini Nano Prompt API, and zero-VRAM Retrieval-Only citations",
+      "14 client-side source formats (layout-aware PDFs, Markdown/Obsidian vaults, DOCX, XLSX, EPUB, HTML, CSV/TSV, JSON, 25 code extensions, BibTeX/RIS, ZIP packs, TrOCR image OCR, and Whisper Tiny 16 kHz audio) via zero-dependency binary parsers",
+      "Auditable [1] citation workflow with PDF.js coordinate bounding-box highlighting, sentence-level lexical groundedness audits, cross-document policy contradiction detection, and versioned document_revisions LCS diffs",
+      "Exploration, writing, and evaluation suite: 2D PCA/t-SNE/UMAP vector map with K-Means++ clusters, Cross-Document Entity Knowledge Graph, Citation Copilot notes with regex/Luhn PII Guard, SM-2 flashcards, and a Retrieval Benchmark Lab",
+      "PGlite Diagnostics & Read-Only SQL Console (SELECT/WITH/EXPLAIN only), Multi-Vault isolated IndexedDB profiles, local audit_logs, and English/French/Arabic (RTL) localization across Light, Dark, and High-Contrast themes",
+      "Zero-trust local security: PBKDF2-SHA256 (210k iters) passphrase lock, gzip-compressed AES-256-GCM .ragvault v2 backups, serverless host-only WebRTC DataChannel P2P sync (iceServers: []), and offline PWA shell",
+    ],
+    tags: ["AI", "Security", "Web"],
+    stack: ["Next.js", "React", "TypeScript", "PGlite", "pgvector", "WebGPU", "WebLLM", "Transformers.js", "pdf.js", "Playwright"],
+    cover: {
+      src: "/images/projects/private-pdf-notes-rag/01-studio-grounded-rag.webp",
+      alt: "Three-pane Private PDF and Notes RAG Studio showing the Local AI Engine, grounded Q&A with inline [1] citations, and the right-hand Evidence Inspector",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/private-pdf-notes-rag" }],
+    featured: true,
+    facts: [
+      { label: "Status", value: "Production, 0 bytes uploaded to cloud" },
+      { label: "Scale", value: "14 routes, 12 PGlite tables, 14 source types, 12 WebLLM presets" },
+      { label: "Tests", value: "55 Vitest tests (20 suites) and 14-route zero-egress E2E gate" },
+    ],
+    caseStudy: {
+      problem: [
+        "Most 'private RAG' stacks still rely on a remote vector database, object storage, or cloud LLM proxy—sending confidential PDFs, legal agreements, and incident postmortems over the network—or require maintaining a multi-container Python/Docker stack on every laptop.",
+        "Pure semantic embeddings also miss exact engineering and compliance identifiers (like SEC-204 or ERR-4017), while PDF line-wrapping breaks naive contradiction detectors and concurrent WebGPU allocations from embeddings plus LLMs can crash laptop GPU contexts.",
+        "Security, legal, and engineering teams need full-featured retrieval, bounding-box citation proof, SQL diagnostics, and encrypted portability inside a browser sandbox they can actually audit.",
+      ],
+      approach: [
+        "Private PDF & Notes RAG eliminates the server data plane altogether by embedding PostgreSQL + pgvector inside the browser via PGlite (12 tables in IndexedDB) while offloading raw PDF/image binaries to a separate IndexedDB blob store.",
+        "ONNX embeddings (4 q8 models), cross-encoder reranking (ms-marco-MiniLM-L-6-v2), TrOCR image OCR, and Whisper Tiny audio transcription stay isolated on multi-threaded WASM workers under COOP/COEP headers, reserving WebGPU VRAM exclusively for WebLLM (with loopback Ollama/LM Studio, Chrome Gemini Nano, and zero-VRAM Retrieval-Only fallbacks).",
+        "All 14 routes avoid Next.js useSearchParams static bailouts so every page prerenders cleanly for offline PWA precaching, and a 14-route Playwright E2E gate verifies zero external network requests and zero uncaught page errors.",
+      ],
+      audience: [
+        { name: "Security and compliance teams", detail: "Audit Tier-0 policies and incident postmortems with COOP/COEP live privacy checks, local audit_logs, PII redaction, and AES-256-GCM .ragvault backups." },
+        { name: "Software and platform engineers", detail: "Search ADRs and source code with exact identifier boosting, read-only PGlite SQL inspection, and Retrieval Benchmark eval sweeps." },
+        { name: "Legal and research analysts", detail: "Verify citations on rendered PDF bounding boxes, flag cross-document SLA contradictions, explore 2D UMAP/entity graphs, and study with SM-2 flashcards." },
+      ],
+      highlights: [
+        {
+          title: "PDF.js coordinate bounding-box citation verification",
+          body: [
+            "Layout-aware PDF parsing sorts positioned items into lines, separates multi-column gaps, and strips headers/footers repeating across >= 60% of pages—automatically falling back to local Web Worker TrOCR (Xenova/trocr-small-printed) for scanned pages.",
+            "Clicking View PDF Page inside the Evidence Inspector loads the original binary from the separate IndexedDB blob store, renders the page to canvas via /pdf.worker.min.mjs, and projects viewport-transformed amber bounding boxes over every matched query term.",
+          ],
+          image: {
+            src: "/images/projects/private-pdf-notes-rag/02-studio-pdf-bboxes.webp",
+            alt: "Studio Evidence Inspector switched to PDF Page view rendering zero-trust-security-policy.pdf with amber coordinate bounding boxes over matched query terms",
+            caption: "Interactive PDF.js bounding-box highlighting loaded from IndexedDB blob storage.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "In-browser PGlite pgvector hybrid RAG and Entity Knowledge Graph",
+          body: [
+            "Each query runs exact pgvector cosine scans (<=>) in parallel with dual PostgreSQL GIN tsvector indexes (english + simple), fuses scores via Weighted blend or RRF (k=60) with an explicit +0.25 exact-identifier boost, applies optional MMR and ONNX cross-encoder reranking, and runs sentence-level lexical groundedness checks.",
+            "The /explore workspace maps stored 384d/768d vectors via pure-TypeScript PCA, t-SNE, and UMAP with K-Means++ clusters and builds a bipartite Cross-Document Entity Knowledge Graph tracing shared controls (SEC-204, ADR-007, ERR-4017) for multi-hop investigation.",
+          ],
+          image: {
+            src: "/images/projects/private-pdf-notes-rag/03-explore-entity-graph.webp",
+            alt: "Cross-Document Entity Knowledge Graph on /explore highlighting SEC-204 edges linking local-rag-architecture-adr.md and zero-trust-security-policy.pdf",
+            caption: "Cross-Document Entity Knowledge Graph tracing shared technical controls for multi-hop RAG.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Live Privacy Audit, AES-256-GCM vaults, and host-only WebRTC P2P",
+          body: [
+            "The /privacy dashboard inspects live browser guarantees: window.crossOriginIsolated === true, 0 External Origins via PerformanceResourceTiming, IndexedDB/Cache usage, Web Crypto availability, and active same-origin /sw.js caching.",
+            "Vaults lock with PBKDF2-SHA256 (210,000 iterations), export as gzip-compressed AES-256-GCM .ragvault v2 archives, enforce loopback-only host checks on Ollama/LM Studio connectors, and sync device-to-device via serverless WebRTC DataChannels configured with iceServers: [] (zero STUN/TURN servers).",
+          ],
+          image: {
+            src: "/images/projects/private-pdf-notes-rag/04-privacy-live-audit.webp",
+            alt: "Live Privacy and Zero-Upload Architecture Audit page displaying five green browser security checks and the External Cloud 0 Bytes Sent boundary",
+            caption: "Live /privacy browser audit verifying COOP/COEP isolation, 0 external origins, and Web Crypto.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "PGlite Diagnostics and Read-Only SQL Console",
+          body: [
+            "Because the vector and metadata store is real embedded PostgreSQL (PGlite + pgvector), engineers can inspect corpus KPIs, chunk token histograms, and run live SELECT / WITH / EXPLAIN queries directly against the browser database—with mutating statements blocked and CSV export built in.",
+            "Vault switching closes the active PGlite WASM instance cleanly before booting isolated IndexedDB directories, preventing multi-vault singleton races while zero-dependency TypeScript parsers handle ZIP, DOCX, XLSX, and EPUB natively via DecompressionStream.",
+          ],
+          image: {
+            src: "/images/projects/private-pdf-notes-rag/05-studio-sql-console.webp",
+            alt: "PGlite Diagnostics and Read-Only SQL Console modal showing corpus KPIs, a chunk token histogram, a SQL JOIN query, and live results",
+            caption: "In-browser PGlite Diagnostics and Read-Only SQL Console over pgvector tables.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Frontend", tech: "Next.js 16.5 (14 static App Router routes), React 19, TypeScript 5.9, Tailwind CSS v4, Obsidian Dark / Porcelain Light / High-Contrast themes, EN/FR/AR RTL" },
+        { layer: "In-browser database", tech: "PGlite (PostgreSQL WASM) + pgvector in IndexedDB (12 tables, dual GIN tsvector FTS, Multi-Vault profiles) + separate IndexedDB binary blob store" },
+        { layer: "Local AI and OCR", tech: "@mlc-ai/web-llm (12 WebGPU presets), loopback Ollama/LM Studio/llama.cpp SSE, Chrome Gemini Nano, 4 ONNX WASM embedders, ms-marco reranker, TrOCR, Whisper Tiny" },
+        { layer: "Parsers and analytics", tech: "PDF.js 6.5 (/pdf.worker.min.mjs), zero-dependency ZIP/DOCX/XLSX/EPUB & PDF 1.4 writer, pure-TS PCA/t-SNE/UMAP + K-Means++, contradiction detector, SM-2 scheduler" },
+        { layer: "Security and sync", tech: "COOP/COEP headers, Service Worker PWA, PBKDF2-SHA256 (210k) + AES-256-GCM .ragvault v2, regex/Luhn PII Guard, host-only WebRTC DataChannel sync" },
+        { layer: "Testing", tech: "20 Vitest suites (55 unit tests) and Playwright E2E zero-external-request gate covering all 14 routes and 9 Studio modals" },
+      ],
+      diagram: [
+        "Browser UI (Next.js 16, 14 Static Routes, COOP/COEP crossOriginIsolated, Offline PWA)",
+        " |- Ingestion: 14 Source Types (PDF.js + Zero-Dep ZIP/DOCX/XLSX/EPUB + TrOCR + Whisper)",
+        " |- Storage:   PGlite + pgvector (12 IndexedDB tables, GIN FTS) + Separate Blob Store",
+        " |- Retrieval: Hybrid Cosine + Dual FTS -> RRF/Weighted + ID Boost + MMR + ONNX Rerank",
+        " |- Backends:  WebGPU WebLLM (12) | Loopback Ollama/LM Studio | Chrome AI | Retrieval-Only",
+        " '-> Security: PBKDF2 + AES-256-GCM .ragvault | PII Guard | Host-Only WebRTC P2P Sync",
+      ],
+      testing: [
+        "20 Vitest test suites (55 unit tests) covering hybrid scoring, exact identifier boosting, soft line-wrap contradiction detection, zero-dep ZIP/OOXML parsers, PBKDF2 + AES-256-GCM vault crypto, PII/Luhn redaction, SM-2 scheduling, and LCS revision diffs.",
+        "Playwright production E2E gate visiting all 14 routes and 9 Studio modals (including live PGlite SQL execution), asserting COOP/COEP isolation, 0 uncaught page errors, and 0 external network requests.",
+      ],
+      results: [
+        "14 App Router routes, 12 PGlite tables, 14 source formats, 12 WebLLM presets, 4 ONNX embedders, and 3 locales running at 0 bytes uploaded to the cloud.",
+        "Built-in 5-query Golden Retrieval Benchmark measured 100.0% Recall@5, 1.000 MRR, and 4.3 ms P95 PGlite retrieval latency in the captured studio verification.",
+        "Clean isolation of ONNX WASM workers from WebGPU LLM allocations prevents GPU context contention on consumer laptops.",
+      ],
+      next: [
+        "Expand the companion Chrome Web Clipper and Tauri v2 desktop wrapper into signed release builds alongside the web PWA.",
+        "Add incremental HNSW index opt-in for single vaults exceeding 50,000 chunks while keeping exact sequential scans default for smaller vaults.",
+        "Support encrypted incremental delta sync over host-only WebRTC DataChannels instead of full vault transfer.",
+      ],
+      learned: [
+        "Separating ONNX embeddings/OCR/Whisper onto multi-threaded WASM while reserving WebGPU strictly for WebLLM avoids GPU memory crashes on shared-VRAM laptops.",
+        "Collapsing PDF soft line-wraps before sentence segmentation fixes an entire class of false negatives in cross-document policy contradiction detection.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/private-pdf-notes-rag/06-home-hero-dark.webp",
+        alt: "Dark-mode landing page of Private PDF and Notes RAG with the live 4-card WebGPU, COOP/COEP, Chrome Nano, and storage readiness probe",
+        caption: "Obsidian Dark home screen with live browser WebGPU, COOP/COEP, and IndexedDB readiness probes.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/private-pdf-notes-rag/07-vault-contradictions.webp",
+        alt: "Document Vault Library displaying the Policy Contradiction Scan flagging conflicting SLA and retention durations across documents",
+        caption: "Document Vault cross-document Policy Contradiction Scan catching 72h vs 24h and 90d vs 14d drifts.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/private-pdf-notes-rag/08-explore-semantic-clusters.webp",
+        alt: "2D UMAP semantic embedding scatter plot with K-Means topic cluster hulls and a right-hand passage inspector",
+        caption: "Pure-TypeScript 2D UMAP vector map with K-Means++ topic clusters and passage inspection.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/private-pdf-notes-rag/09-notes-copilot-pii.webp",
+        alt: "Grounded Markdown Notes editor with PII Guard redacting emails, API keys, and JWTs alongside the Evidence Copilot sidebar",
+        caption: "Citation-backed Markdown Notes Studio with Evidence Copilot and local regex/Luhn PII Guard.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/private-pdf-notes-rag/10-study-sm2-flashcards.webp",
+        alt: "Local Study Deck reviewing extracted Q/A flashcards with SuperMemo-2 spaced repetition grading and Anki TSV export",
+        caption: "SuperMemo-2 spaced-repetition Study Deck generated from indexed notes with Anki TSV export.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/private-pdf-notes-rag/11-benchmarks-eval-lab.webp",
+        alt: "Retrieval Benchmark Suite dashboard showing 100.0% Recall@5, 1.000 MRR, 4.3 ms P95 PGlite latency, and persisted eval run history",
+        caption: "In-app Retrieval Benchmark Lab measuring Recall@5, MRR, and P95 PGlite latency over golden suites.",
         width: 1600,
         height: 1000,
       },
@@ -952,6 +1140,368 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ggufkit",
+    title: "ggufkit",
+    kind: "Personal project, pure-Rust AI inference & GGUF systems tool",
+    summary:
+      "A single 2.23 MiB pure-Rust CLI, 3-tab ratatui TUI, and library for zero-copy GGUF v2/v3 inspection, exact u128 RAM and KV-cache fit calculation, structural/SHA-256 verification, and local CPU LLM inference with aarch64 NEON FMA kernels and zero C, Ollama, llama.cpp, or Python dependencies.",
+    description:
+      "Built in Rust (Edition 2021) with zero production .unwrap()/.expect()/panic!() calls and a verified zero-allocation per-token inference hot loop. Opens 41.89 GiB 70B GGUF layouts in 7.29 ms via zero-copy mmap without faulting weight pages into RAM, and runs Llama and Qwen2 models directly from memory-mapped F32, F16, Q8_0, Q4_0, and Q4_K tensors.",
+    features: [
+      "Zero-copy memmap2 GGUF v2/v3 parser opening a 41.89 GiB, 723-tensor Llama-3-70B sparse layout in 7.29 ms (TUI) and 10.88-17.34 ms (CLI fit) without paging weight payloads into RAM",
+      "Exact u128 rational RAM and 2k-128k KV-cache fit calculator across F16, Q8_0, and Q4_0 precisions with FITS/TIGHT/OOM verdicts, bandwidth decode ceilings, and deterministic --json export",
+      "Pure-Rust CPU transformer inference across F32, F16, Q8_0, split-nibble Q4_0, and 256-element Q4_K super-blocks using aarch64 NEON float64x2_t FMA dot products and isolated Rayon thread pools",
+      "Proven 0-byte per-token inference hot loop verified by a thread-local counting GlobalAlloc harness over pre-allocated KvCache, ScratchBuffers, and reusable Sampler/StreamingDecoder buffers",
+      "Embedded dual-mode BPE tokenizers parsed directly from GGUF metadata (SentencePiece llama and byte-level gpt2/qwen2/smollm/llama3 BPE) with lossless multi-byte UTF-8 streaming decode",
+      "Interactive 3-tab ratatui TUI: Overview & Fit gauge, Metadata KV Browser with live /search and bounded 100-item previews, and Tensor Directory Explorer with size sort and layer filtering",
+      "Structural alignment, dims[0] block divisibility, sorted-sweep tensor overlap detection, and streaming 64 KiB SHA-256 verification with non-blocking FIFO guards and ANSI/C1/BiDi TUI sanitization",
+      "Single 2.23 MiB release binary backed by 175/175 offline tests, 10 Criterion benchmarks, 11 ADRs, and 5 adversarial hardening rounds",
+    ],
+    tags: ["AI", "Systems"],
+    stack: ["Rust", "ratatui", "Rayon", "GGUF", "aarch64 NEON", "Criterion"],
+    cover: {
+      src: "/images/projects/ggufkit/01-tui-overview-fit-70b.webp",
+      alt: "ggufkit ratatui Tab 1 Overview and Fit for Llama-3-70B-Q4_K_M showing model summary, Host RAM gauge, Q4_K/Q6_K bar chart, and 2k-128k KV-cache fit matrix",
+      width: 1024,
+      height: 640,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/ggufkit" }],
+    featured: true,
+    facts: [
+      { label: "Status", value: "Production, 2.23 MiB binary, 0 external C/Python deps" },
+      { label: "Scale", value: "6 CLI commands, 3 TUI tabs, 29 GGML inspection dtypes, 5 inference kernels" },
+      { label: "Tests", value: "175/175 offline tests, 10 Criterion benchmarks, 5 hardening rounds" },
+    ],
+    caseStudy: {
+      problem: [
+        "Evaluating whether a 70B quantized GGUF model and its 32k-128k KV cache actually fit into laptop unified memory usually requires rough spreadsheet guesses or downloading a full C++/Python runtime just to hit an OOM crash at startup.",
+        "Inspecting massive GGUF files with 50k-128k vocabulary arrays or checking for corrupted, overlapping, or misaligned tensors also risks slow reads, OOM panics on hostile inputs, or terminal corruption from unsanitized metadata strings.",
+        "Building an honest, standalone pure-Rust inference path alongside inspection means getting GGML quantization math, RoPE modes, BPE pre-tokenizers, SIMD accumulation accuracy, and zero-allocation hot loops right without leaning on llama.cpp.",
+      ],
+      approach: [
+        "ggufkit memory-maps GGUF files read-only via memmap2, parsing only the header, metadata directory, and tensor table while keeping weight pages untouched until needed—opening a 41.89 GiB sparse 70B layout in 7.29 ms.",
+        "Memory fit math uses exact u128 rational arithmetic (avoiding IEEE 754 rounding drift at FITS <= 85% / TIGHT <= 100% boundaries), while verification runs sorted-sweep interval overlap checks and streaming 64 KiB SHA-256 hashing.",
+        "The pure-Rust inference engine executes Llama (interleaved RoPE) and Qwen2 (NeoX half-split RoPE) directly over mmap'd F32/F16/Q8_0/Q4_0/Q4_K weights using aarch64 NEON float64x2_t FMA kernels, isolated Rayon pools, embedded GGUF BPE tokenizers, and pre-allocated buffers.",
+      ],
+      audience: [
+        { name: "Local AI engineers", detail: "Check exact 2k-128k KV-cache RAM budgets, inspect Q4_K_M mixed-quant layers, and verify GGUF SHA-256 integrity before loading models." },
+        { name: "Systems and Rust builders", detail: "Inspect or embed a zero-panic, zero-allocation pure-Rust GGUF parser, tokenizer, and NEON-accelerated transformer inference crate." },
+        { name: "CI and capacity planners", detail: "Consume deterministic ggufkit fit --json and ggufkit verify --json reports with strict exit codes." },
+      ],
+      highlights: [
+        {
+          title: "Pure-Rust CPU transformer inference with 0 B hot-loop allocations",
+          body: [
+            "On real open-weight SmolLM2-135M-Instruct-Q8_0.gguf (30 layers, GQA 9/3, 136.4 MiB zero-copy mmap weights) on Apple M4 Max CPU, ggufkit run streams 48 deterministic greedy tokens in 590.3 ms wall time at 82.24 tok/s prefill and 106.67 tok/s decode.",
+            "A thread-local counting GlobalAlloc test verifies zero heap allocations per generated token across RMSNorm, NEON matvec, RoPE, pre-allocated KV-cache GQA attention, SwiGLU FFN, and StreamingDecoder UTF-8 buffering.",
+          ],
+          image: {
+            src: "/images/projects/ggufkit/02-run-pure-rust-inference.webp",
+            alt: "ggufkit run streaming 48 deterministic tokens from real SmolLM2-135M-Instruct-Q8_0 on Apple M4 Max CPU at 106.67 tok/s decode with 0 B per-token allocations",
+            caption: "Real SmolLM2-135M-Q8_0 streaming in pure Rust at 106.67 tok/s decode and 0 B hot-loop allocs.",
+            width: 1024,
+            height: 640,
+          },
+        },
+        {
+          title: "Exact u128 70B memory & KV-cache fit calculator",
+          body: [
+            "Evaluates 41.89 GiB Llama-3-70B-Q4_K_M budgets in 10.88-17.34 ms across 2k-128k contexts and F16/Q8_0/Q4_0 KV precisions, exposing exact trade-offs between 64 GiB and 96 GiB unified memory alongside theoretical memory-bandwidth decode ceilings.",
+            "Using exact u128 rational math eliminates floating-point boundary bugs on 85% FITS and 100% TIGHT thresholds, and --json emits deterministic serde_json FitReports for automation.",
+          ],
+          image: {
+            src: "/images/projects/ggufkit/03-fit-memory-matrix.webp",
+            alt: "Split terminal view comparing ggufkit fit on Llama-3-70B-Q4_K_M for 64 GiB RAM versus 96 GiB RAM across 2k to 128k contexts",
+            caption: "Exact u128 70B RAM and KV-cache fit matrices comparing 64 GiB vs 96 GiB unified memory.",
+            width: 1024,
+            height: 640,
+          },
+        },
+        {
+          title: "aarch64 NEON float64x2_t FMA kernels and isolated Rayon pools",
+          body: [
+            "ggufkit bench spins up isolated rayon::ThreadPool instances per thread count in a single process. On Apple M4 Max, aarch64 NEON vfmaq_f64 kernels scale Q8_0 matvec 4.19x (7.07 to 29.63 GB/s), prefill 3.33x (46.17 to 153.87 tok/s), and decode 2.95x (45.37 to 133.69 tok/s) from 1 to 8 threads.",
+            "Accumulating in f64 keeps < 1e-4 agreement with scalar reference math across F32, Q8_0, Q4_0, and 256-element Q4_K super-blocks while preserving SIMD throughput.",
+          ],
+          image: {
+            src: "/images/projects/ggufkit/04-bench-scaling-threads.webp",
+            alt: "ggufkit bench output scaling Q8_0 matvec 4.19x to 29.63 GB/s and prefill/decode throughput across 1, 2, 4, and 8 threads on Apple M4 Max",
+            caption: "Multi-thread NEON float64x2_t FMA and Rayon scaling across 1, 2, 4, and 8 threads.",
+            width: 1024,
+            height: 640,
+          },
+        },
+        {
+          title: "Hostile-GGUF defense, overlap verification, and 5 hardening rounds",
+          body: [
+            "ggufkit verify validates alignment, dims[0] block divisibility, duplicate keys/tensors, EOF bounds, and sorted-sweep byte interval overlaps while streaming 64 KiB SHA-256 digests (323.69 ms on SmolLM2-135M).",
+            "Five adversarial hardening rounds enforced 0 production .unwrap()/.expect()/panic!() calls, 4096 pre-alloc caps with try_reserve_exact, stat/fstat FIFO guards, ANSI/C1/BiDi TUI sanitization, and fallible EPIPE-safe stdout writes.",
+          ],
+          image: {
+            src: "/images/projects/ggufkit/05-verify-integrity-sha256.webp",
+            alt: "ggufkit verify passing with SHA-256 on SmolLM2-135M and 723-tensor Llama-3-70B while rejecting a corrupted file with misaligned, truncated, and overlapping tensors",
+            caption: "Streaming SHA-256 verification and sorted-sweep overlap detection catching hostile GGUF files.",
+            width: 1024,
+            height: 640,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Language & binary", tech: "Rust (Edition 2021), 20 source files (14,341 LOC), 14 direct crates, 2.23 MiB single release binary, MIT OR Apache-2.0" },
+        { layer: "Inference & SIMD", tech: "F32, F16 (half), Q8_0, Q4_0, Q4_K kernels, aarch64 NEON float64x2_t FMA, isolated Rayon pools, ChaCha8Rng sampler, zero-alloc hot loop" },
+        { layer: "Tokenizers", tech: "Embedded GGUF SentencePiece (llama) and byte-level BPE (gpt2, qwen2, smollm, llama3) with lossless StreamingDecoder" },
+        { layer: "CLI & TUI", tech: "clap 4 (6 subcommands), ratatui + crossterm (3 tabs), memmap2 zero-copy I/O, sysinfo, serde_json, sha2" },
+        { layer: "Testing & quality", tech: "175/175 offline tests (84 unit + 91 integration across 12 crates), 10 Criterion benchmarks, 11 ADRs, 0 clippy/rustdoc warnings" },
+      ],
+      diagram: [
+        "GGUF v2/v3 File (up to 41.89 GiB+ via read-only memmap2, stat/fstat FIFO guard)",
+        " |- Header / Metadata / 723-Tensor Directory (parsed in 7.29 ms, 0 weight page faults)",
+        " |- fit: exact u128 RAM + 2k-128k KV-cache matrix (F16/Q8_0/Q4_0) -> Table / JSON",
+        " |- inspect: 3-tab ratatui TUI (Overview, /Search Metadata, Layer Tensor Explorer)",
+        " |- verify: alignment + dims[0] + sorted-sweep overlap + 64 KiB streaming SHA-256",
+        " '-> run/bench: Embedded BPE -> NEON f64x2 FMA + Rayon -> Zero-Alloc Token Stream",
+      ],
+      testing: [
+        "175/175 offline tests passing (84 unit + 91 integration across 12 test crates covering 5 adversarial hardening rounds: spec math, numerical precision, hostile-GGUF fuzzing, TUI/tokenizer torture, and clean-room release audit).",
+        "10 Criterion benchmarks plus live local release measurements on Apple M4 Max against real SmolLM2-135M-Instruct-Q8_0.gguf and a 41.89 GiB sparse Llama-3-70B-Q4_K_M layout.",
+      ],
+      results: [
+        "7.29 ms zero-copy TUI open and 10.88-17.34 ms CLI fit on a 41.89 GiB, 723-tensor Llama-3-70B layout.",
+        "106.67 tok/s decode (4 threads) and 4.19x matvec scaling (7.07 -> 29.63 GB/s across 1-8 threads) on SmolLM2-135M-Q8_0 with 0 B per-token hot-loop allocations.",
+        "78 commits, 11 ADRs, 0 production unwraps/panics, and 0 external C, Ollama, llama.cpp, or Python dependencies.",
+      ],
+      next: [
+        "Additional GGML inference kernels (Q6_K, Q5_K, IQ4_XS) alongside the existing 29-type inspection support.",
+        "x86_64 AVX2/AVX-512 FMA dot-product parity next to the aarch64 NEON float64x2_t path.",
+        "Multi-turn interactive chat REPL mode with GGUF Jinja chat-template rendering.",
+      ],
+      learned: [
+        "Verifying zero-allocation hot loops with a custom counting GlobalAlloc harness catches sneaky per-token String and Vec allocations that profiles easily hide.",
+        "Accumulating quantized matvec products in f64 inside NEON float64x2_t registers eliminates numerical drift across thread counts while still achieving > 4x parallel speedup.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/ggufkit/06-cli-overview-help.webp",
+        alt: "ggufkit --help displaying all 6 subcommands (fit, inspect, verify, run, tokenize, bench) in a single 2.23 MiB binary",
+        caption: "Six-command pure-Rust CLI surface compiled into a single 2.23 MiB binary.",
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/images/projects/ggufkit/07-tui-metadata-search-preview.webp",
+        alt: "ratatui Tab 2 Metadata KV filtered by /tokenizer with bounded 100-item preview over 49,152 vocabulary entries",
+        caption: "Interactive Metadata KV browser with live /search and safe bounded array previews.",
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/images/projects/ggufkit/08-tui-tensor-breakdown.webp",
+        alt: "ratatui Tab 3 Tensor Breakdown filtered to blk.0 sorted descending by byte size showing Q6_K, Q4_K, and F32 shapes",
+        caption: "Layer-filtered Tensor Explorer exposing Q6_K/Q4_K mixed-quant layout inside blk.0.",
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/images/projects/ggufkit/09-fit-json-export.webp",
+        alt: "ggufkit fit --json output emitting deterministic FitReport byte counts, quant breakdown, and 7x3 KV-cache verdicts",
+        caption: "Deterministic serde_json FitReport output for scripts and CI capacity checks.",
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/images/projects/ggufkit/10-tokenize-bpe-debug.webp",
+        alt: "ggufkit tokenize debugger showing gpt2/smollm GGUF metadata, 11 token IDs, raw pieces, and lossless UTF-8 decode",
+        caption: "Embedded GGUF BPE tokenizer debugger requiring no external tokenizer.json.",
+        width: 1024,
+        height: 640,
+      },
+    ],
+  },
+  {
+    slug: "llmtap",
+    title: "llmtap",
+    kind: "Personal project, local LLM proxy & A/B benchmarker",
+    summary:
+      "A single-binary, OpenAI-compatible Rust HTTP proxy and 4-tab ratatui TUI for inspecting, caching, and A/B benchmarking local LLM traffic on loopback. Combines a zero-buffering SSE stream tee, WAL-mode SQLite canonical-JSON caching (< 1 ms hits), pre-byte failover across Ollama/llama.cpp/mlx_lm, and 188 passing unit, integration, and chaos tests.",
+    description:
+      "Built with Rust, Tokio, Axum, Reqwest, bundled rusqlite (WAL mode), and ratatui to give local-AI engineers full observability over streaming prompts, fragmented tool calls, cache savings, and backend latency without paying for cloud proxies. Enforces loopback-only binding by default and ships a built-in chaos-capable offline mock server.",
+    features: [
+      "Zero-buffering SSE stream tee inspecting upstream status before forwarding via axum::body::Body::from_stream while measuring TTFT, ITL p50/p95, tok/s, and reassembling fragmented delta.tool_calls across UTF-8 and TCP boundaries",
+      "Deterministic WAL-mode SQLite canonical-JSON cache sorting nested object keys and normalizing integral numbers before SHA-256 hashing for 0.2-0.9 ms JSON and SSE hits",
+      "Smart routing and pre-byte failover across Ollama, llama-server, and mlx_lm.server with alias mapping, max_prompt_chars short/long switching, background health probing, and zero mid-stream splicing",
+      "Non-blocking 4-tab ratatui inspector TUI: [1] Conversation, [2] Tool Calls (red invalid-JSON highlighting), [3] Raw JSON & redacted auth headers, and [4] Rolling TTFT & tok/s Sparkline metrics",
+      "Live / fuzzy trace search, in-TUI cross-backend replay modal, reproducible curl/JSON/Markdown trace export, and panic-safe terminal restoration",
+      "Side-by-side A/B benchmarker (llmtap bench) running warmup + multi-run JSONL prompt suites with expect_json and expect_tool validation and Markdown/JSON report generation",
+      "Built-in offline mock-server with configurable TTFT, tok/s, --fail-every chaos injection, and tool-call emission for deterministic testing and CI",
+      "Loopback security guard blocking 0.0.0.0 / :: unless --allow-lan is explicitly passed, backed by 188 passing tests including multi-process WAL contention and mid-stream TCP reset chaos suites",
+    ],
+    tags: ["AI", "Systems", "DevOps"],
+    stack: ["Rust", "Tokio", "Axum", "SQLite", "ratatui", "Ollama"],
+    cover: {
+      src: "/images/projects/llmtap/01-tui-conversation.webp",
+      alt: "llmtap live ratatui TUI showing backend health pills, 45 recorded traces, and formatted system/user/assistant messages in the Conversation tab",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/llmtap" }],
+    featured: true,
+    facts: [
+      { label: "Status", value: "Production, 30,584 LOC across 13 modules" },
+      { label: "Scale", value: "0.2-0.9 ms cache hits, 5 OpenAI/health endpoints, 6 CLI groups" },
+      { label: "Tests", value: "188/188 passing (125 unit + 63 integration, E2E & chaos)" },
+    ],
+    caseStudy: {
+      problem: [
+        "When developing local agents against Ollama, llama-server, or mlx_lm, prompts, streaming SSE deltas, and fragmented tool_call JSON arguments fly by unseen—making malformed tool JSON, slow TTFT regressions, or redundant deterministic calls painful to debug.",
+        "Re-running deterministic evals or agent retries burns minutes of local GPU compute unless an intermediate cache can recognize canonically identical JSON payloads and replay both JSON and text/event-stream SSE responses cleanly.",
+        "Hosted observability proxies require sending private prompts to external SaaS clouds, while naive local proxies buffer entire SSE streams before forwarding or splice corrupt output when failing over mid-stream.",
+      ],
+      approach: [
+        "llmtap sits on 127.0.0.1 as a single OpenAI-compatible Rust binary: it inspects upstream status codes first, fails over only before the first body byte is sent, and tees SSE chunks zero-buffering directly to the client while computing TTFT, ITL p50/p95, and reassembling tool-call deltas asynchronously.",
+        "Canonical JSON normalization recursively sorts keys and normalizes integral floats (0.0 == 0) before SHA-256 lookup against a split read/write SQLite WAL store offloaded onto spawn_blocking—delivering 0.2-0.9 ms cache hits without stalling the Tokio runtime.",
+        "A live 4-tab ratatui TUI consumes traces over a bounded ring buffer with redacted request secrets, red invalid-JSON diagnostics, rolling sparklines, cross-backend replay, and a companion llmtap bench A/B runner plus offline mock-server.",
+      ],
+      audience: [
+        { name: "Local AI and agent developers", detail: "Inspect every prompt, reassembled tool call, invalid JSON fragment, and TTFT/tok/s metric live in the terminal." },
+        { name: "Evaluation and prompt engineers", detail: "Cache deterministic temperature=0 runs in < 1 ms, replay traces across models, and export reproducible curl scripts." },
+        { name: "Local inference operators", detail: "Route short/long prompts across Ollama, llama.cpp, and mlx_lm with automatic pre-byte failover and /healthz telemetry." },
+      ],
+      highlights: [
+        {
+          title: "Fragmented streaming tool-call reassembly & invalid-JSON alerts",
+          body: [
+            "OpenAI SSE streams split tool-call JSON across arbitrary UTF-8 and TCP chunk boundaries. llmtap's stream parser incrementally reassembles delta.tool_calls without delaying forwarded bytes.",
+            "Inside the [2] Tools tab, valid arguments render green and pretty-printed while truncated or broken JSON arguments are highlighted in red with exact line/column parse errors right above the request's declared function schemas.",
+          ],
+          image: {
+            src: "/images/projects/llmtap/02-tui-tool-calls.webp",
+            alt: "ratatui Tools tab displaying valid get_weather JSON arguments in green, truncated calculate arguments flagged INVALID JSON in red, and declared function schemas",
+            caption: "[2] Tools tab highlighting valid vs broken streaming tool-call JSON against declared schemas.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Canonical SQLite WAL cache (< 1 ms) and zero-buffering SSE tee",
+          body: [
+            "In deterministic mode (temperature == 0, explicit seed, or X-LLMTap-Cache-Force: 1), llmtap recursively canonicalizes JSON keys and numbers before SHA-256 hashing—so reordered payloads with temperature: 0.0 hit the SQLite WAL cache in 0.6 ms TTFB instead of 48.9 ms upstream.",
+            "Streaming requests pass through with x-accel-buffering: no and deliver the first SSE token immediately while capturing up to 16 MiB raw SSE streams for future replay and caching.",
+          ],
+          image: {
+            src: "/images/projects/llmtap/03-sse-streaming-and-cache-hit.webp",
+            alt: "Three-panel curl demo showing a 48.9 ms cache MISS, a 0.6 ms cache HIT on reordered JSON keys, and a zero-buffering SSE stream delivering first token in 47.2 ms",
+            caption: "Canonical SHA-256 cache hit (0.6 ms) on reordered JSON keys alongside zero-buffering SSE streaming.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Live per-model TTFT & tok/s Sparkline telemetry",
+          body: [
+            "The [4] Metrics tab tracks global cache hit rate, estimated GPU seconds saved, error counts, and per-model rolling cyan TTFT (ms) and green tok/s ratatui Sparklines across every routed model.",
+            "All TUI rendering stays decoupled from the Axum proxy loop, keeping request forwarding latency unaffected even under high concurrency.",
+          ],
+          image: {
+            src: "/images/projects/llmtap/04-tui-metrics-sparklines.webp",
+            alt: "ratatui Metrics tab showing 24.4% cache hit savings and rolling cyan TTFT and green tok/s sparklines for three local models",
+            caption: "[4] Metrics tab displaying cache savings and rolling per-model TTFT and tok/s sparklines.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Side-by-side A/B benchmarker & chaos-verified failover",
+          body: [
+            "llmtap bench executes warmup and multi-run streaming A/B suites from JSONL prompts with expect_json and expect_tool assertions (automatically setting X-LLMTap-Cache-Bypass: 1), emitting terminal tables, Markdown reports, and JSON artifacts.",
+            "Pre-byte failover shifts traffic seamlessly to healthy backup backends when a primary process dies without ever retrying 4xx client errors or corrupting an already-started stream.",
+          ],
+          image: {
+            src: "/images/projects/llmtap/05-ab-benchmark-report.webp",
+            alt: "A/B benchmark terminal table and rendered ab-report.md comparing fast qwen2.5:1.5b and slow qwen2.5:7b with 100% JSON and tool-call pass rates",
+            caption: "llmtap bench comparing local models across latency, tok/s, and JSON/tool-call pass rates.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Proxy & async runtime", tech: "Rust (Edition 2021), Tokio, Axum 0.7, Reqwest 0.12 (rustls-tls), futures-util, bytes, tracing" },
+        { layer: "Storage & caching", tech: "Bundled SQLite (rusqlite 0.32 WAL mode, split read/write connections, busy_timeout 5000ms), canonical JSON SHA-256" },
+        { layer: "TUI & CLI", tech: "ratatui 0.29, crossterm 0.28 (4 tabs + replay modal + sparklines), clap 4, TOML config" },
+        { layer: "AI compatibility", tech: "OpenAI /v1/chat/completions, /v1/completions, /v1/embeddings, /v1/models, /healthz, Ollama/llama.cpp/mlx_lm routing" },
+        { layer: "Testing", tech: "188/188 cargo tests (125 unit + 63 integration/E2E/chaos), assert_cmd, built-in offline mock-server" },
+      ],
+      diagram: [
+        "Local AI Client / Agent (OpenAI SDK, curl, LangChain, IDE)",
+        "      |  HTTP/SSE to 127.0.0.1:8088 (loopback guarded)",
+        "      v",
+        "llmtap Axum Proxy (Zero-Buffering SSE Tee + Canonical SHA-256 Cache)",
+        " |- Cache HIT  -> SQLite WAL (0.2-0.9 ms JSON/SSE replay) -> Client",
+        " |- Cache MISS -> Smart Router (alias / length / health / pre-byte failover)",
+        " |                 '-> Ollama | llama-server | mlx_lm | built-in mock-server",
+        " '-> Async Tap -> SQLite Traces + Live 4-Tab ratatui TUI + llmtap bench/replay",
+      ],
+      testing: [
+        "188/188 automated tests passing across 7 suites (125 unit + 63 integration, CLI E2E, and chaos_torture tests, 0 failures).",
+        "Chaos suite verifies multi-process SQLite WAL contention, mid-stream TCP resets, file-descriptor leak bounds, and 32 MiB request payloads against the built-in mock-server.",
+      ],
+      results: [
+        "30,584 total LOC (20,839 src + 9,745 tests) compiling to a single loopback-guarded Rust binary.",
+        "0.2-0.9 ms observed SQLite WAL cache-hit TTFT (well below the < 5 ms target) across both JSON and SSE streams.",
+        "Full trace replay, curl/JSON/Markdown export, secret header redaction, and A/B benchmarking with zero cloud telemetry.",
+      ],
+      next: [
+        "OpenAI Responses API (/v1/responses) streaming adapter alongside chat completions.",
+        "Optional SQLite FTS5 full-text search across historical prompt and completion bodies.",
+        "Per-route token-budget and cost-equivalent tracking for comparing local hardware against cloud API tiers.",
+      ],
+      learned: [
+        "Enforcing failover strictly before forwarding the first upstream response byte prevents silent stream corruption while keeping backend outages transparent to callers.",
+        "Splitting read and write SQLite WAL connections behind spawn_blocking keeps sub-millisecond cache lookups from ever blocking Tokio async workers.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/llmtap/06-cli-help.webp",
+        alt: "llmtap v0.1.0 top-level help across 6 subcommands alongside serve and mock-server CLI flags",
+        caption: "Six CLI subcommands including serve, mock-server, bench, traces, replay, and cache.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/llmtap/07-tui-raw-json.webp",
+        alt: "ratatui Raw tab displaying trace metadata, redacted authorization header, custom X-LLMTap response headers, and request JSON",
+        caption: "[3] Raw tab automatically redacting authorization/cookie/API-key headers alongside X-LLMTap-* telemetry.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/llmtap/08-tui-filter-and-replay.webp",
+        alt: "ratatui TUI with /calculate fuzzy filter isolating 1 of 45 traces and the Replay Trace target picker modal",
+        caption: "Live / fuzzy trace search paired with the in-TUI cross-backend Replay modal.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/llmtap/09-failover-and-healthz.webp",
+        alt: "Two-panel demo showing automatic HTTP 200 failover to llamacpp after killing ollama alongside /healthz JSON telemetry",
+        caption: "Automatic pre-byte HTTP 200 failover after terminating the primary Ollama process plus /healthz output.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/llmtap/10-traces-cli-replay-export.webp",
+        alt: "Four-panel CLI output showing traces list table, traces show tool call details, curl export script, and replay diff",
+        caption: "Scriptable traces list/show, reproducible curl export, and cross-backend replay latency diff.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
     slug: "tenderpilot",
     title: "TenderPilot",
     kind: "Personal project, full-stack",
@@ -982,7 +1532,7 @@ export const projects: Project[] = [
       position: "top",
     },
     links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/tenderpilot" }],
-    featured: true,
+    featured: false,
     facts: [
       { label: "Status", value: "v1.0.0, certified by local release gates" },
       { label: "Tests", value: "At least 222 backend tests, 26 of them release-contract tests" },
@@ -2571,6 +3121,174 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "wirefuzz",
+    title: "wirefuzz",
+    kind: "Personal project, stateful Rust protocol fuzzer",
+    summary:
+      "An AFLNet-inspired stateful network protocol fuzzer and two-phase ddmin crash minimizer built in pure safe Rust. Infers server state machines purely from wire responses with zero compiler instrumentation, enforces bit-for-bit ChaCha8Rng determinism, and ships 5 protocol adapters, 13 mutation operators, and a live ratatui dashboard.",
+    description:
+      "Built for black-box vulnerability discovery in stateful network servers (MQTT, Redis RESP2, DNS UDP/TCP, raw framed protocols) with zero unsafe blocks, zero .unwrap()/.expect() panics, and zero HashMap/HashSet nondeterminism across 7,568 source LOC. Automatically triages crashes and hangs, minimizes multi-message PoCs via delta debugging, exports Graphviz IPSM graphs, and replays findings deterministically.",
+    features: [
+      "Zero-instrumentation Inferred Protocol State Machine (IPSM) built purely from wire responses using deterministic BTreeMap/BTreeSet, configurable history depth K, and 6 AFL-style hit-count buckets",
+      "Bit-for-bit --seed determinism via ChaCha8Rng and a jitter-free session cost proxy (never wall-clock timing) for corpus energy scheduling clamped to [0.25, 8.0]",
+      "Zero-panic resilience across 5 protocol adapters (MQTT 3.1.1, RESP2, DNS UDP, DNS-TCP, raw) and 13 session/packet mutation operators: 0 unsafe, 0 .unwrap()/.expect(), 0 unchecked slices, and 0 HashMap/HashSet in src/",
+      "Multi-signal crash and hang oracle detecting FatalSignal (SIGSEGV/SIGABRT/etc.), UnexpectedExit, PanicOrASan (with 0xADDR/PID normalization), confirmed protocol-probe Hangs, and optional PrematureEof",
+      "Automated two-phase ddmin crash minimizer (session message pruning + byte-slice shrinking, zeroing, and structural length-prefix re-check) producing standalone replayable JSON PoC bundles",
+      "Embedded localhost-only demo-target (MQTT & RESP) with 4 documented stateful bugs—all 4 discovered, deduplicated, minimized (down to 2-4 messages), and replayed in one 90s seed-42 campaign",
+      "Live 4-panel ratatui TUI with exec/s sparklines, crash browser, and instant Graphviz DOT export, plus headless --headless JSONL CI telemetry and strict loopback/private-lab target guards",
+      "Hardened through 5 autonomous QA rounds: 76/76 tests passing, 60,000+ randomized/boundary stress evaluations, 0 Clippy warnings, and verified zero-orphan SIGINT cleanup",
+    ],
+    tags: ["Security", "Systems"],
+    stack: ["Rust", "Tokio", "ratatui", "Graphviz", "clap", "ChaCha8"],
+    cover: {
+      src: "/images/projects/wirefuzz/01-live-tui-dashboard.webp",
+      alt: "wirefuzz 4-panel ratatui dashboard displaying coverage metrics, green exec/s sparkline, 4 deduplicated MQTT crashes, selected frag_u16_overflow details, and state-transition log",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/wirefuzz" }],
+    featured: true,
+    facts: [
+      { label: "Status", value: "Production, 0 unsafe blocks, 0 HashMap in src/" },
+      { label: "Scale", value: "5 protocol adapters, 13 mutators, 6 CLI commands, 12,077 LOC" },
+      { label: "Tests", value: "76/76 tests and 60,000+ stress evals across 5 QA rounds" },
+    ],
+    caseStudy: {
+      problem: [
+        "Most serious vulnerabilities in network servers (brokers, caches, DNS resolvers) live deep inside multi-message state transitions—such as publishing after a malformed subscribe or sending fragmented frames that overflow cumulative counters—which stateless packet fuzzers miss completely.",
+        "Coverage-guided fuzzers like AFLNet typically require recompiling the target with compiler instrumentation, and timing-dependent corpus schedulers break --seed reproducibility across machines.",
+        "Raw crashing traces often span dozens of noisy packets, making root-cause triage slow unless the fuzzer can automatically shrink sequences to minimal, deterministic, standalone regression PoCs.",
+      ],
+      approach: [
+        "wirefuzz treats the server as a black box: protocol adapters decode wire responses into state labels and build an Inferred Protocol State Machine (IPSM) in deterministic BTreeMap/BTreeSet structures with AFL-style hit-count buckets to steer corpus energy toward rare transitions.",
+        "Replacing wall-clock timing with a deterministic session cost proxy (msgs*64 + bytes + 1) and seeding ChaCha8Rng makes every fuzzing run bit-for-bit reproducible under --seed.",
+        "When the 5-signal oracle flags a crash or hang, two-phase ddmin shrinks both the message sequence (against freshly restarted targets per probe) and individual byte frames into self-contained JSON CrashBundles verified by wirefuzz replay.",
+      ],
+      audience: [
+        { name: "Security researchers and vulnerability analysts", detail: "Fuzz stateful TCP/UDP servers without source instrumentation, export Graphviz IPSM graphs, and shrink crashes to 2-4 message PoCs." },
+        { name: "Protocol and backend engineers", detail: "Gate CI regressions with wirefuzz replay exit codes and --headless JSONL telemetry streams." },
+        { name: "Cybersecurity students and labs", detail: "Experiment safely against the built-in localhost-only MQTT/RESP demo-target containing 4 realistic stateful bugs." },
+      ],
+      highlights: [
+        {
+          title: "Zero-instrumentation Inferred Protocol State Machine (IPSM)",
+          body: [
+            "During a 90-second seed-42 MQTT campaign (1,176 execs, 215 corpus seeds), wirefuzz inferred 11 states, 191 unique edges, and 259 AFL-style hit-count buckets purely from wire responses—no target recompilation required.",
+            "wirefuzz graph exports deterministic Graphviz DOT files highlighting INIT, normal response nodes, TIMEOUT, and red crash-adjacent edges annotated with hit counts and truncated SHA-256 crash IDs.",
+          ],
+          image: {
+            src: "/images/projects/wirefuzz/02-inferred-ipsm-graph.webp",
+            alt: "Horizontal Graphviz IPSM diagram on a dark canvas showing green INIT branching through MQTT states into red crash-adjacent CLOSED and TIMEOUT nodes with crash IDs",
+            caption: "Graphviz IPSM graph inferred purely from wire responses showing all 4 crash edges.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Automated two-phase ddmin crash minimization",
+          body: [
+            "Phase 1 removes message chunks against a freshly restarted target on every probe to prevent leftover session state contamination; Phase 2 shrinks byte slices, zeroes non-essential fields, and re-checks structural length prefixes.",
+            "On frag_u16_overflow, wirefuzz minimize cut the raw capture by 78% in messages (18 -> 4) and 79% in payload bytes (151 -> 32 B) with flaky=false, saving a self-contained JSON CrashBundle.",
+          ],
+          image: {
+            src: "/images/projects/wirefuzz/03-ddmin-minimization.webp",
+            alt: "Two-pane terminal showing wirefuzz minimize shrinking frag_u16_overflow from 18 messages (151 B) to 4 messages (32 B) next to the minimized JSON CrashBundle",
+            caption: "Two-phase ddmin reducing an 18-message stateful overflow capture to a 4-message (32 B) PoC.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Headless CI fuzzing and automatic 4/4 stateful bug discovery",
+          body: [
+            "In --headless mode, wirefuzz streams structured JSONL telemetry (92 lines in the 90s seed-42 run) while discovering, deduplicating, and auto-minimizing all 4 embedded stateful bugs: state_confusion, ping_double_hang, len_oob_slice, and frag_u16_overflow.",
+            "Target safety guards enforced across CLI and TOML reject public IPs (such as 8.8.8.8) even with --allow-lan and reject wildcard 0.0.0.0 binds to confine testing to localhost or private lab networks.",
+          ],
+          image: {
+            src: "/images/projects/wirefuzz/04-headless-fuzz-discovery.webp",
+            alt: "Headless JSONL telemetry stream tracking state/edge coverage growth and automatic discovery of all 4 stateful MQTT bugs in 90 seconds",
+            caption: "Headless --headless JSONL campaign discovering and deduplicating all 4 stateful demo bugs.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Standalone deterministic replay and 5-round adversarial QA",
+          body: [
+            "wirefuzz replay reproduces all 4 minimized PoC bundles (3 PanicOrASan + 1 Hang) directly in pure Rust without helper scripts, exiting 0 on verified reproduction for CI regression gates.",
+            "Five QA rounds verified 76/76 tests, 60,000+ randomized/boundary codec and mutator stress evaluations, 0 unsafe blocks, 0 HashMap/HashSet in src/, and zero-orphan child cleanup on SIGINT.",
+          ],
+          image: {
+            src: "/images/projects/wirefuzz/05-deterministic-replay.webp",
+            alt: "Terminal showing all four minimized seed-42 PoC bundles replayed via wirefuzz replay with green [REPRODUCED] exit 0 badges",
+            caption: "4/4 standalone pure-Rust PoC reproductions verifying crashes and hangs deterministically.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Language & runtime", tech: "Rust (Edition 2021, 0 unsafe, 0 HashMap/HashSet in src/), Tokio async I/O, bytes, rand_chacha (ChaCha8Rng), sha2" },
+        { layer: "Protocols & mutators", tech: "5 adapters (MQTT 3.1.1, RESP2, DNS UDP, DNS-TCP, raw framed) + 13 session/packet mutation operators" },
+        { layer: "Oracle & minimizer", tech: "5-signal crash/hang oracle (FatalSignal, Exit, PanicOrASan, Probe-confirmed Hang, EOF), two-phase ddmin" },
+        { layer: "TUI, CLI & graphing", tech: "clap 4 (6 subcommands), ratatui + crossterm live 4-panel dashboard, Graphviz DOT export, TOML config" },
+        { layer: "Testing", tech: "76/76 cargo tests (22 unit + 54 integration across 16 files), 60,000+ stress evals, ratatui TestBackend, 0 Clippy warnings" },
+      ],
+      diagram: [
+        "Seed Corpus (.wfs) -> Deterministic ChaCha8Rng + Proxy-Cost Energy Scheduler",
+        "      |",
+        "      v",
+        "13 Session & Packet Mutators -> 5 Protocol Adapters (MQTT / RESP / DNS / Raw)",
+        "      |  TCP / UDP wire exchange (loopback / private-lab guarded)",
+        "      v",
+        "Target Server -> Wire Responses -> IPSM Feedback (BTreeMap + 6 Hit Buckets -> DOT)",
+        "      '-> 5-Signal Oracle (Crash / Hang) -> Two-Phase ddmin -> JSON PoC + Replay",
+      ],
+      testing: [
+        "76/76 automated tests passing (22 unit + 54 integration across 16 files) plus 60,000+ randomized/boundary stress evaluations across all 5 protocol codecs and 13 mutators.",
+        "Verified K=2 history determinism, UDP/TCP protocol parity, zero-orphan SIGINT target cleanup, 0 unsafe blocks, and 0 Clippy -D warnings.",
+      ],
+      results: [
+        "12,077 total Rust LOC (7,568 src + 4,509 integration tests) with 0 .unwrap(), 0 .expect(), and 0 unchecked slice indexes in src/.",
+        "Discovered, deduplicated, minimized (2-4 messages), and replayed 4/4 embedded stateful bugs in a single 90-second seed-42 run.",
+        "Bit-for-bit reproducible fuzzing campaigns and standalone pure-Rust PoC replay bundles with zero external tooling.",
+      ],
+      next: [
+        "Additional binary protocol adapters (CoAP, Modbus TCP, HTTP/2 frame state machines) under the same zero-panic codec trait.",
+        "Optional multi-worker coordinated fuzzing sharing deterministic IPSM snapshots across cores.",
+        "Exportable SARIF and JUnit crash reports for automated security CI pipelines.",
+      ],
+      learned: [
+        "Eliminating HashMap/HashSet and wall-clock energy weighting from the core engine turns flaky fuzzing campaigns into completely reproducible experiments.",
+        "Restarting the target before every ddmin Phase 1 probe avoids misleading minimizations caused by lingering server memory or socket state.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/wirefuzz/06-cli-help-and-safety-guard.webp",
+        alt: "Two-pane terminal showing wirefuzz --help on the left and safety guard rejections for 8.8.8.8 and 0.0.0.0:18830 on the right",
+        caption: "Six CLI subcommands paired with strict loopback/private-lab target safety validation.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/wirefuzz/07-corpus-energy-inspector.webp",
+        alt: "wirefuzz corpus inspect table displaying saved .wfs corpus seeds with message counts, sizes, edges, energy weights, and reached states",
+        caption: "Deterministic corpus energy inspector ranking .wfs seeds by proxy cost rather than wall-clock jitter.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/wirefuzz/08-multi-protocol-and-determinism.webp",
+        alt: "Passing Rust integration test output for QA Rounds 3-5 alongside verified totals and all 5 protocol adapters",
+        caption: "5-round QA proof: 76/76 tests, 60,000+ stress evals, and all 5 TCP/UDP protocol adapters.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
     slug: "fincrime-graph",
     title: "FinCrime Graph",
     kind: "Personal project, full-stack",
@@ -2780,6 +3498,724 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "strata-kv",
+    title: "strata-kv",
+    kind: "Personal project, crash-safe Rust LSM-tree storage engine",
+    summary:
+      "An embedded, crash-safe MVCC LSM-tree key-value storage engine built from scratch in Rust 2024 with #![forbid(unsafe_code)]. Implements CRC32C WAL and rotating MANIFEST recovery, prefix-compressed LZ4 SSTables with MurmurHash3 Bloom filters, a 16-shard index-arena LRU cache, leveled L0-L6 compaction, and 1.29M point reads/s.",
+    description:
+      "A pure-safe-Rust storage engine and 4-subcommand CLI engineered around strict crash-safety and concurrency invariants: read-only Phase 1 recovery validation before mutating Phase 2 commit, atomic tmp-fsync-rename-dir-fsync swaps, 56-bit sequence MVCC snapshots, acyclic lock hierarchy, and 3,000-trace BTreeMap differential model checking.",
+    features: [
+      "100% safe Rust (#![forbid(unsafe_code)] in both library and binary crates) including safe-encode/safe-decode LZ4 compression and a zero-unsafe 16-shard index-arena bounded LRU block cache",
+      "Crash-safe persistence via exclusive fs2 LOCK, CRC32C-framed WriteBatch WAL records, rotating MANIFEST-* with canonical CURRENT validation, and atomic tmp -> fsync -> rename -> dir-fsync replacement",
+      "Read-only Phase 1 recovery validation before mutating Phase 2 commit, verified by exhaustive byte-offset truncation across WAL, MANIFEST, CURRENT, and SSTable files with zero panics",
+      "Snapshot-isolated MVCC over 56-bit sequence numbers with K-way MergeIterator RangeBounds scans, deeper-level-checked tombstone GC, and deferred LiveTable::Drop unlinking",
+      "Prefix-compressed SSTables (RESTART_INTERVAL = 16, size-prepended LZ4 stored only when smaller) with pure-Rust MurmurHash3_x64_128 Kirsch-Mitzenmacher Bloom filters (10 bits/key, k=7)",
+      "Background leveled compaction (L0-L6) with trivial moves, user_key-boundary output splitting, and an acyclic 4-tier lock hierarchy (write_mu -> manifest_mu -> state_mu -> leaf locks)",
+      "Four-subcommand CLI (repl, inspect, dump-sst, bench) and observable DbStats API tracking write amplification (1.58x), cache hit ratio (92.18%), Bloom negatives, flushes, and compactions",
+      "103/103 passing tests, 3,000/3,000 release proptest differential traces against BTreeMap, 17-thread compaction torture, and 200k-key disk-hygiene verification in 1.18 s",
+    ],
+    tags: ["Systems"],
+    stack: ["Rust", "LZ4", "CRC32C", "Criterion", "proptest", "clap"],
+    cover: {
+      src: "/images/projects/strata-kv/01-inspect-multilevel-lsm.webp",
+      alt: "strata-kv inspect displaying atomic MANIFEST-000002, sequence 80,027, and 7 live SSTables across L0, L1, and L2 alongside a level topology panel",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/strata-k" }],
+    featured: true,
+    facts: [
+      { label: "Status", value: "Completed, 0 unsafe blocks (#![forbid(unsafe_code)])" },
+      { label: "Scale", value: "1.29M reads/s, 11.47M scan keys/s, 1.58x write amp (M4 Max)" },
+      { label: "Tests", value: "103/103 tests + 3,000 proptest traces + 17-thread torture" },
+    ],
+    caseStudy: {
+      problem: [
+        "Embedded key-value engines look deceptively simple on paper—a WAL, a MemTable, and sorted SSTables—yet real-world failures emerge at the seams: partial crashes mid-write, stale snapshots reading deleted SSTables, lock inversions under compaction, and subtle tombstone leaks across levels.",
+        "Most production LSM engines rely heavily on unsafe pointer-based LRU caches and C/C++ bindings, making memory-safety guarantees harder to audit.",
+        "Proving an embedded engine is genuinely crash-safe and linearizable requires testing every byte-offset truncation, multi-threaded compaction race, and thousands of randomized model-checked traces against a reference oracle.",
+      ],
+      approach: [
+        "strata-kv enforces #![forbid(unsafe_code)] across the entire crate and binary, replacing raw pointer LRU lists with a 16-shard index-arena LRU cache and using safe LZ4 codecs plus explicit little-endian wire formats.",
+        "Recovery runs a strictly read-only Phase 1 pass validating CRC32C checksums, canonical CURRENT pointers, and 64 MiB payload bounds before Phase 2 touches disk, while durable replacements use tmp -> sync_all -> rename -> sync_dir.",
+        "Concurrency follows a strict 4-tier acyclic lock hierarchy (write_mu -> manifest_mu -> state_mu with zero disk I/O while held -> leaf locks) paired with deferred LiveTable::Drop file unlinking so active MVCC snapshots never encounter ENOENT.",
+      ],
+      audience: [
+        { name: "Systems and database engineers", detail: "Inspect a clean, zero-unsafe Rust 2024 implementation of WAL, MVCC snapshots, leveled compaction, Bloom filters, and crash recovery." },
+        { name: "Rust library users", detail: "Embed a crash-safe key-value engine with WriteBatch, Snapshot, RangeBounds iterators, and live DbStats." },
+        { name: "Storage students and reviewers", detail: "Use inspect, dump-sst, repl, and bench to examine live SSTable blocks, Bloom parameters, and compaction metrics." },
+      ],
+      highlights: [
+        {
+          title: "Zero-unsafe LSM architecture, wire codecs & acyclic lock order",
+          body: [
+            "Write batches append to CRC32C-framed WAL files before inserting into the active MemTable, flushing to L0 SSTables and compacting asynchronously through L1-L6 with rotating MANIFEST-* files and atomic CURRENT swaps.",
+            "Every persisted integer uses explicit little-endian encoding, InternalKey sorts (user_key ASC, seq DESC, kind DESC), and the 48-byte SSTable footer verifies both CRC32C and magic 0x5354_5241_5441_4B56.",
+          ],
+          image: {
+            src: "/images/projects/strata-kv/02-lsm-architecture-and-binary-layout.webp",
+            alt: "Systems architecture diagram showing strata-kv write, read, and compaction pipelines, 4-tier acyclic lock hierarchy, and little-endian wire codecs",
+            caption: "End-to-end LSM read/write/compaction pipelines, 4-tier lock hierarchy, and LE wire formats.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Exhaustive byte-offset crash recovery & corruption torture",
+          body: [
+            "Phase 1 recovery validates WAL, MANIFEST, CURRENT, and SSTable files read-only before Phase 2 commits, returning typed Error::Corruption rather than panicking—even on valid-CRC structural corruption or oversized 64 MiB frames.",
+            "21/21 release crash and SSTable torture tests pass across exhaustive truncation at every byte offset and randomized bit-flips while leaving healthy files intact.",
+          ],
+          image: {
+            src: "/images/projects/strata-kv/03-crash-corruption-torture.webp",
+            alt: "Release test output showing 15/15 crash_recovery.rs and 6/6 sstable.rs tests passing across exhaustive byte-offset truncation and bit-flips",
+            caption: "21/21 release crash-recovery and SSTable corruption torture tests passing with zero panics.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "17-thread MVCC contention & background compaction stress",
+          body: [
+            "Eight concurrent writers, eight readers/scanners holding MVCC snapshots, and one maintenance thread drove up to 246 flushes, 270 compactions, 29 trivial moves, and MANIFEST ID progression from 2 to 1105 in 21.58 s.",
+            "Deferred LiveTable::Drop unlinking (with trivial-move re-add awareness) guaranteed zero deadlocks, zero ENOENT errors, zero snapshot drift, and exact post-reopen parity.",
+          ],
+          image: {
+            src: "/images/projects/strata-kv/04-concurrency-mvcc-stress.webp",
+            alt: "Release execution of 17-thread strata-kv MVCC compaction torture showing 246 flushes, 270 compactions, and MANIFEST progression to 1105 with 0 deadlocks",
+            caption: "17-thread MVCC and leveled-compaction torture (246 flushes, 270 compactions, 0 deadlocks).",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Measured Apple M4 Max Criterion & CLI throughput profile",
+          body: [
+            "Criterion medians measure 330.88 ns hot block-cache hits vs 1.0721 us cold hits (3.24x speedup with a 16 MiB cache), 11.040 us 100-key range scans (9.06M keys/s), and 37.995 ns out-of-range absent misses (short-circuited by SSTable range metadata before Bloom probing, with real in-range Bloom negatives verified separately at 33,961 rejections in bench).",
+            "Release CLI benchmarks reach 1.29M point reads/s (live rerun 1.07M ops/s) and 11.47M range-scan keys/s (live rerun 10.84M keys/s) at 1.58x write amplification and 92.18% cache hit ratio.",
+          ],
+          image: {
+            src: "/images/projects/strata-kv/05-benchmark-latency-chart.webp",
+            alt: "Engineering chart plotting strata-kv Criterion median latencies on a log scale and release CLI throughput baselines on Apple M4 Max",
+            caption: "Criterion latency profile (330.88 ns hot hit) and release CLI throughput on Apple M4 Max.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Language & safety", tech: "Rust 2024 (rustc 1.101.0), #![forbid(unsafe_code)] in lib & bin, 34 commits, 28/28 milestones (M0-M7)" },
+        { layer: "Storage & codecs", tech: "CRC32C (crc32c), safe LZ4 (lz4_flex), pure-Rust MurmurHash3_x64_128 Bloom filters, bytes, fs2 exclusive LOCK" },
+        { layer: "Concurrency", tech: "parking_lot, crossbeam-channel, 16-shard index-arena LRU cache, 56-bit MVCC snapshots, deferred Drop unlinking" },
+        { layer: "CLI & errors", tech: "clap 4 (repl, inspect, dump-sst, bench), thiserror, DbStats telemetry" },
+        { layer: "Verification", tech: "103/103 tests (42 unit, 60 integration, 1 doc-test), 3,000 release proptest BTreeMap traces, Criterion benchmarks" },
+      ],
+      diagram: [
+        "WriteBatch / Put / Del -> write_mu -> CRC32C WAL -> Active MemTable",
+        "                                                         |",
+        "Background Flush & L0-L6 Leveled Compaction <------------+",
+        " |- Prefix-Compressed LZ4 SSTables + MurmurHash3 Bloom (10 bpk, k=7)",
+        " |- Rotating MANIFEST-* + Atomic tmp->fsync->rename->dir-fsync CURRENT",
+        " '-> Snapshot Read / Scan: K-Way MergeIterator -> Bloom -> 16-Shard Safe LRU",
+      ],
+      testing: [
+        "103/103 passing tests (42 unit, 60 integration, 1 compiled doc-test) plus 3,000/3,000 release proptest differential traces verified against Rust's BTreeMap.",
+        "200k-key scale_hygiene test completes 240,000 puts + 40,000 deletes (160,000 live keys) in 1.18 s with 0 leaked .tmp files and cache strictly under its 256 KiB cap.",
+      ],
+      results: [
+        "0 unsafe blocks across the entire engine while hitting 1.29M point reads/s and 11.47M range-scan keys/s on Apple M4 Max.",
+        "1.58x write amplification and 92.18% block cache hit ratio on 50k sequential + 50k random 100 B workloads.",
+        "Completed 28/28 planned milestones, a 4-angle self-audit, and 5 post-M7 hardening rounds.",
+      ],
+      next: [
+        "Optional Zstd block compression tier for colder deeper levels (L3-L6) alongside fast LZ4 in L0-L2.",
+        "Point-in-time checkpointing via hard-linked immutable SSTable directories for online backups.",
+        "Prefix-extractor Bloom filters to accelerate bounded prefix scans.",
+      ],
+      learned: [
+        "Building a 16-shard index-arena LRU cache proves you do not need raw pointer linked lists or unsafe code to get 330 ns hot block-cache hits.",
+        "Keeping Phase 1 recovery strictly read-only ensures a corrupt trailing record never damages previously durable state during reopen.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/strata-kv/06-cli-overview-and-help.webp",
+        alt: "strata-kv CLI help output and flag reference for repl, inspect, dump-sst, and bench subcommands",
+        caption: "Four-subcommand CLI surface: repl, inspect, dump-sst, and bench.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/strata-kv/07-repl-ledger-session.webp",
+        alt: "Interactive strata-kv repl session demonstrating UTF-8 values, tombstones, bounded scans, compact, and live DbStats",
+        caption: "Interactive REPL preserving exact UTF-8 payloads, tombstones, scans, and live DbStats.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/strata-kv/08-dump-sst-anatomy.webp",
+        alt: "strata-kv dump-sst output inspecting a 932 KB SSTable's 574 data blocks, k=7 Bloom filter, and seq-DESC MVCC rows",
+        caption: "SSTable inspector dumping data blocks, k=7 Bloom parameters, and seq-DESC MVCC entries.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/strata-kv/09-release-bench-throughput.webp",
+        alt: "Live release run of strata-kv bench processing 50k ops at 1.07M point reads/s, 10.84M scan keys/s, and 1.58x write amp",
+        caption: "Live release CLI benchmark verifying throughput, 1.58x write amp, and 33,777 Bloom negatives.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/strata-kv/10-scale-200k-hygiene-and-proptest.webp",
+        alt: "200k-key scale_hygiene.rs release test completing 280k mutations in 1.18 s with 0 leaked .tmp files alongside 3,000-trace proptest summary",
+        caption: "200k-key disk hygiene test (1.18 s, 0 leaked .tmp) and 3,000-trace BTreeMap proptest summary.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/strata-kv/11-rust-api-quickstart-doctest.webp",
+        alt: "strata-kv Rust API quickstart with WriteBatch and Snapshot alongside passing release doc-test output",
+        caption: "Embedded Rust library API quickstart and compiled release doc-test.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
+    slug: "minigit",
+    title: "minigit",
+    kind: "Personal project, offline Git implementation in Rust",
+    summary:
+      "A 100% offline Git implementation in Rust (18 plumbing and porcelain commands) with zero git shellouts in src/ and zero external Git, diff, delta, or LRU crates. Implements loose objects, binary Index v2, hand-written Myers O(ND) diff, 3-way merge with Index stages 1-3, and Packfile v2 OFS_DELTA compression verified bidirectionally against real git 2.51.",
+    description:
+      "Built on 8 minimal foundational crates across 8,667 production lines with zero panicking unwrap, expect, unsafe, or unguarded parser slice indexes. Interoperates byte-for-byte with upstream git 2.51—passing git fsck --full --strict, identical git verify-pack -v output, git gc --aggressive reverse reads, 5x60 twin-repo differential fuzzing, and a 1,054-file scale suite.",
+    features: [
+      "18 CLI subcommands (6 plumbing: hash-object, cat-file, ls-tree, write-tree, commit-tree, verify-pack; 12 porcelain: init, add, rm, commit, status, log, branch, tag, checkout, diff, merge, gc)",
+      "Zero git shellouts in src/ and zero panicking unwrap, expect, unsafe, or unguarded parser slice indexes across 8,667 production lines on 8 minimal foundational crates",
+      "Byte-exact Git binary codecs: zlib loose objects, Tree virtual trailing-'/' (0x2F) sort with mode 40000, big-endian Index v2 (stages 0-3, 1..=8 NUL padding, racy-git stat cache), and Packfile .idx/.pack v2",
+      "Hand-written Myers O(ND) shortest edit script over raw &[&[u8]] byte slices with 8,000-byte NUL binary detection, context=3 unified hunks, and missing-EOF-newline markers",
+      "Bidirectional ancestor-coloring commit-DAG LCA and 3-way line merge writing standard conflict markers, Index v2 stages 1-3, MERGE_HEAD, and MERGE_MSG",
+      "Packfile v2 writer (minigit gc --aggressive-delta) with adaptive-stride 16-byte FNV-1a OFS_DELTA compression, 64 KiB copy rule, depth-64 recursion guard, and 256-entry depth-aware LRU base cache",
+      "Bidirectionally verified against real git 2.51 via git fsck --full --strict, byte-identical git verify-pack -v, reverse reading of git gc --aggressive --prune=now packs, and live self-dogfooding",
+      "91/91 passing release tests (35 unit + 56 integration) including 5x60 twin-repo differential fuzzing, 300-iteration parser mutation fuzzing, and a 1,054-file / 5 MiB / 51-commit stress suite",
+    ],
+    tags: ["Systems", "DevOps"],
+    stack: ["Rust", "clap", "flate2", "SHA-1", "Packfile v2", "CLI"],
+    cover: {
+      src: "/images/projects/minigit/01-cli-overview-and-init.webp",
+      alt: "Dual-pane terminal showing minigit --help across all 18 plumbing and porcelain commands alongside repository init, .gitignore filtering, add, and commit",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/minigit" }],
+    featured: false,
+    facts: [
+      { label: "Status", value: "Completed, 0 git shellouts, 0 unsafe/unwrap in src/" },
+      { label: "Scale", value: "18 commands, 5 binary format specs, 8,667 prod LOC" },
+      { label: "Tests", value: "91/91 release tests + twin-repo fuzzing + 1,054-file stress" },
+    ],
+    caseStudy: {
+      problem: [
+        "Most educational Git clones stop at loose blobs and commits, skipping the hardest parts of real Git interoperability: virtual trailing-slash tree sorting, big-endian Index v2 stage slots and racy-git checks, Myers diff on arbitrary raw bytes, and OFS_DELTA packfile chains.",
+        "Without a strict two-way oracle against upstream Git, tiny binary discrepancies (like serializing octal 040000 instead of 40000 in trees or wrong Index NUL padding) silently break real git fsck or pack verification.",
+        "Parsing untrusted binary packfiles, delta streams, and zlib payloads also risks OOM or recursion crashes unless every stream and chain depth is bounded upfront.",
+      ],
+      approach: [
+        "minigit implements all five Git binary specifications from scratch in Rust on just 8 foundational crates (clap, thiserror, flate2, sha1, hex, walkdir, tempfile, globset)—keeping real git 2.51 strictly isolated inside tests/ as a bidirectional oracle.",
+        "Atomic RefLock and IndexLock files guard repository state transitions, Myers O(ND) runs directly on &[&[u8]] byte slices, and PackWriter pairs adaptive-stride 16-byte FNV-1a delta encoding with mandatory apply_delta round-trip verification before emitting any OFS_DELTA.",
+        "Every parser enforces bounded zlib inflation, depth-64 delta limits, and zero panicking unwraps across 8,667 production lines.",
+      ],
+      audience: [
+        { name: "Systems and developer-tool engineers", detail: "Inspect a complete, zero-shellout Rust implementation of Git's object store, Index v2, Myers diff, 3-way merge, and Packfile v2." },
+        { name: "Binary-format and fuzz-testing enthusiasts", detail: "Study twin-repo differential oracle testing and 300-iteration binary parser mutation fuzzing against upstream Git." },
+      ],
+      highlights: [
+        {
+          title: "True bidirectional compatibility with real git 2.51",
+          body: [
+            "Forward interop runs real git fsck --full --strict (exit 0, empty stderr) and git verify-pack -v directly on minigit-packed repositories with byte-identical delta chain histograms and CRC32 checks.",
+            "Reverse interop runs real git gc --aggressive --prune=now to delete all loose objects and pack refs, then proves minigit resolves 6-char short SHAs from .idx v2 and reads status, log, ls-tree, and verify-pack seamlessly.",
+          ],
+          image: {
+            src: "/images/projects/minigit/02-bidirectional-git-interop.webp",
+            alt: "Stacked terminal proving forward git fsck and verify-pack -v on a minigit repo and reverse minigit reading of a git gc --aggressive repo",
+            caption: "Bidirectional binary verification against upstream git 2.51 with zero git shellouts in src/.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Aggressive OFS_DELTA Packfile v2 compression & verify-pack -v",
+          body: [
+            "minigit gc --aggressive-delta --prune-refs sorts reachable objects by type and descending size, searches a 10-object sliding window via 16-byte FNV-1a hashing, and requires >= 25% byte savings plus an apply_delta round-trip verification before writing OFS_DELTA entries.",
+            "On a 71-object test repo, it packed 48 OFS_DELTA entries (67.6% delta ratio) into a 7.5 KB .pack v2 + 3.0 KB .idx v2, shrinking 6,200-byte file revisions into 30-47-byte deltas verified by IEEE CRC32.",
+          ],
+          image: {
+            src: "/images/projects/minigit/03-packfile-gc-and-verify.webp",
+            alt: "minigit gc --aggressive-delta packing 71 objects with 48 OFS_DELTA entries and minigit verify-pack -v printing delta chain histograms",
+            caption: "Packfile v2 OFS_DELTA compression and verbose CRC32/chain-length verification.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Ancestor-coloring 3-way merge & Index v2 stages 1-3",
+          body: [
+            "Overlapping line edits trigger standard <<<<<<< HEAD / ======= / >>>>>>> conflict markers and encode exact Index v2 stages 1 (LCA base), 2 (ours), and 3 (theirs)—verified directly by real git ls-files --stage.",
+            "Staging the resolved file collapses stages 1..=3 back to stage 0 so argument-free minigit commit reads .git/MERGE_MSG, attaches .git/MERGE_HEAD as the second parent, and cleans up merge state atomically.",
+          ],
+          image: {
+            src: "/images/projects/minigit/04-three-way-merge-conflict.webp",
+            alt: "Dual-pane terminal showing a 3-way merge conflict with git ls-files --stage proving Index v2 stages 1-3 and argument-free merge commit finalization",
+            caption: "3-way merge conflict markers, git-verified Index v2 stages 1-3, and MERGE_HEAD commit flow.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Byte-level binary formats without external Git crates",
+          body: [
+            "Implements exact big-endian DIRC Index v2 (62-byte stat+SHA-1+flags, 12-bit 0x0FFF name-length clamp, 1..=8 NUL padding, uppercase extension skipping), Tree virtual 0x2F trailing-slash sorting, and .idx/.pack v2 64-bit offsets.",
+            "Bounded 64-byte loose headers, trailing-byte rejection, depth-64 delta limits, and a 256-entry depth-aware LRU base cache protect against hostile or deeply chained packs.",
+          ],
+          image: {
+            src: "/images/projects/minigit/05-binary-formats-layout-diagram.webp",
+            alt: "Byte-layout diagram detailing binary Index v2 fields and 16-bit flags, Tree virtual-slash sorting, and Packfile v2 OFS_DELTA formulas",
+            caption: "Exact wire-level binary specifications for Index v2, Tree sorting, and Packfile v2.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Language & crates", tech: "Rust (Edition 2021), 29 src files (8,667 prod LOC), 8 runtime crates (clap 4, thiserror, flate2, sha1, hex, walkdir, tempfile, globset)" },
+        { layer: "Formats", tech: "Loose zlib objects, Tree (mode 40000 + virtual-slash sort), Index v2 (stages 0-3, racy-git), .idx v2 & .pack v2 (OFS_DELTA / REF_DELTA)" },
+        { layer: "Algorithms", tech: "Myers O(ND) diff over &[&[u8]], ancestor-coloring LCA, cluster 3-way merge, adaptive-stride 16B FNV-1a delta encoder, BFS .gitignore" },
+        { layer: "Verification", tech: "91/91 release tests (34.68 s), assert_cmd, real git 2.51 oracle, 5x60 twin-repo differential fuzzing, 300-iter mutation fuzzing, 1,054-file scale test" },
+      ],
+      diagram: [
+        "minigit CLI (6 Plumbing + 12 Porcelain Commands, 0 git shellouts in src/)",
+        " |- Core Algorithms: Myers O(ND) Diff | Ancestor-Coloring LCA | 3-Way Merge | BFS .gitignore",
+        " |- Zero-Panic Codecs: ObjectStore | Index v2 (IndexLock) | RefStore (RefLock) | PackSet (LRU)",
+        " '-> Standard .git/ On-Disk Layout (Loose Objects, DIRC v2, .idx/.pack v2, packed-refs)",
+        "           <=== Verified Bidirectionally in tests/ Against Real git 2.51 ===>",
+      ],
+      testing: [
+        "91/91 tests passing in 34.68 s release mode (35 unit + 56 integration across 25 test files) with 0 Clippy -D warnings and grep-verified 0 git shellouts in src/.",
+        "Includes 5x60 twin-repo differential fuzzing, 300-iteration binary parser mutation fuzzing, live self-dogfooding (applying minigit diff HEAD~10 HEAD via git apply --index), and a 1,054-file / 5 MiB / 51-commit stress suite.",
+      ],
+      results: [
+        "Byte-identical SHA-1 hashes, Index v2 stages 1-3, and verify-pack -v histograms against real git 2.51.",
+        "3.78 MB release binary across 43 commits with zero unsafe code and zero panicking unwraps in src/.",
+        "100% self-contained diff, merge, delta-compression, and .gitignore engines with no external Git libraries.",
+      ],
+      next: [
+        "Index v3/v4 prefix-compressed entry support alongside the existing Index v2 codec.",
+        "Smart HTTP / SSH pkt-line pack negotiation for remote clone, fetch, and push.",
+        "SHA-256 object-format repository support behind an explicit init --object-format flag.",
+      ],
+      learned: [
+        "Running randomized twin-repo differential fuzzing against real git catches edge cases—like D/F checkout collisions and symlink-vs-file diffs—far faster than hand-written unit tests alone.",
+        "Verifying every emitted OFS_DELTA with apply_delta before writing to disk eliminates an entire class of silent pack corruption bugs.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/minigit/06-plumbing-objects-and-tree.webp",
+        alt: "Identical SHA-1 hashes from minigit and git for hash-object and write-tree alongside ls-tree virtual-slash sorting across all four modes",
+        caption: "Exact SHA-1 parity with git 2.51 across regular, executable, symlink, and directory modes.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/minigit/07-myers-unified-diff.webp",
+        alt: "Two-hunk staged Rust diff in src/scheduler.rs alongside missing EOF newline marker and 8,000-byte NUL binary detection",
+        caption: "Hand-written Myers O(ND) unified diff over raw byte slices with binary and EOF-newline handling.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/minigit/08-branching-and-graph-log.webp",
+        alt: "RefLock branching, clean 3-way merge, annotated tag v0.2.0 inspection, and two-lane ASCII merge-graph log",
+        caption: "Atomic branching, annotated tag objects, and committer-timestamp two-lane ASCII merge graphs.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/minigit/09-test-suite-and-scale.webp",
+        alt: "Passing cargo fmt, clippy, zero-shellout grep, and all 91/91 unit, fuzzing, and 1,054-file scale tests",
+        caption: "Zero-warning quality gates, 5x60 differential fuzzing, and 1,054-file scale suite (91/91).",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/minigit/10-system-architecture-diagram.webp",
+        alt: "Layered pure-Rust architecture diagram isolating 4 execution tiers and 8 foundational crates from the tests-only git oracle",
+        caption: "Layered crate architecture isolating production src/ cleanly from the tests-only git oracle.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
+    slug: "bitpress",
+    title: "bitpress",
+    kind: "Personal project, deterministic parallel Rust compressor",
+    summary:
+      "A deterministic, parallel, zero-panic block compression CLI and library written in Rust 2024. Implements the little-endian .bpr v1 framed format with selectable LZ77+Huffman and O(n log n) BWT+MTF+RLE codecs, hitting 5.35x faster compression (576.6 MB/s) and 2.36x faster decompression (2907.0 MB/s) than Apple gzip -6 on 20 MiB logs.",
+    description:
+      "Engineered on just 4 runtime dependencies (Rayon, clap, crc32fast, thiserror) with 0 occurrences of .unwrap(), .expect(), panic!, HashMap, HashSet, or unsafe across 3,656 non-test codec lines. Delivers bit-exact SHA-256 determinism across 1 and 8 threads, automatic stored-block fallback for incompressible frames, and hardened filesystem safety.",
+    features: [
+      "5.35x faster compression (576.6 vs 107.7 MB/s) and 2.36x faster decompression (2907.0 vs 1229.6 MB/s) than Apple gzip -6 on 20 MiB structured logs at virtually identical ratio (18.40% vs 18.32%)",
+      "13.92% compression ratio with --algo bwt (-6), beating gzip -9 (16.96%) by 3.04 percentage points at 2.27x its compression speed (97.8 vs 43.0 MB/s)",
+      "Dual codecs from scratch: 32 KiB hash-chain LZ77 + package-merge Canonical Huffman (9-bit L1+L2 table decoder), and O(n log n) prefix-doubling BWT + MTF + RUNA/RUNB Zero-RLE + O(n) LF-mapping inverse",
+      "Bit-exact multi-thread determinism verified via identical SHA-256 digests across --threads 1 and --threads 8 for both LZ77 and BWT in file and streaming stdin/stdout modes",
+      "0 occurrences of .unwrap(), .expect(), panic!, unreachable!, todo!, unimplemented!, HashMap, HashSet, or unsafe across 3,656 non-test lines in the 5 core codec modules",
+      "Little-endian .bpr v1 format (16B header, 13B block frames with CRC32, 13B trailer) with automatic Stored fallback on incompressible frames and seek-only inspect --blocks",
+      "Hardened CLI safety: atomic OpenOptions::create_new overwrite protection, Drop-based partial-output cleanup on failure, early --threads 0 / directory rejection, and safe --rm deletion",
+      "79/79 tests passing in debug and release (unit, cli_e2e, every-byte bit-flip corruption matrix, parallel determinism, proptest) backed by 5 adversarial hardening rounds",
+    ],
+    tags: ["Systems"],
+    stack: ["Rust", "Rayon", "clap", "CRC32", "Criterion", "proptest"],
+    cover: {
+      src: "/images/projects/bitpress/01-bench-vs-gzip.webp",
+      alt: "bitpress bench table on a 20 MiB structured log corpus showing 5.35x faster compression and 2.36x faster decompression than Apple gzip -6",
+      width: 1600,
+      height: 1000,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/bitpress" }],
+    featured: false,
+    facts: [
+      { label: "Status", value: "Production, 4 runtime crates, 0 codec unwraps/unsafe" },
+      { label: "Scale", value: "1,515 MB/s peak comp, 3,102 MB/s peak decomp, 13.92% BWT" },
+      { label: "Tests", value: "79/79 debug & release tests + 5 hardening rounds" },
+    ],
+    caseStudy: {
+      problem: [
+        "Standard single-threaded gzip leaves modern multi-core CPUs idle on large service logs and telemetry dumps, while parallel compressors often sacrifice bit-for-bit reproducibility across thread counts or buffer unbounded memory on large streams.",
+        "Binary compression decoders are also notorious crash and OOM targets: truncated streams, corrupted Huffman trees, or forged block sizes can trigger panics or gigabyte pre-allocations unless every length and checksum is strictly bounded.",
+      ],
+      approach: [
+        "bitpress splits input streams into independent 64 KiB-4 MiB blocks processed in bounded-memory Rayon batches of num_threads x 2, emitting frames in exact block order so --threads 1 and --threads 8 always produce identical SHA-256 outputs.",
+        "Both LZ77+Canonical Huffman (package-merge 15-bit length limit, 9-bit L1+L2 lookup decoder) and O(n log n) BWT+MTF+Zero-RLE+Huffman fall back automatically to Stored blocks whenever compression does not save bytes.",
+        "Static invariants forbid .unwrap(), .expect(), panic!, unsafe, HashMap, and HashSet across all 3,656 non-test codec lines, while incremental 64 KiB payload reads and Drop-based OutputGuard protect memory and disk integrity.",
+      ],
+      audience: [
+        { name: "Systems and performance engineers", detail: "Compress structured logs 5.35x faster than gzip -6 or reach 13.92% BWT ratios with guaranteed multi-thread determinism." },
+        { name: "Rust codec builders", detail: "Reference a zero-panic, zero-unsafe Rust 2024 implementation of LZ77, package-merge Canonical Huffman, and O(n log n) BWT." },
+      ],
+      highlights: [
+        {
+          title: "Little-endian .bpr v1 format & bounded-memory Rayon pipeline",
+          body: [
+            "Every stream begins with a 16-byte BPRS header (writing u64::MAX for unknown-length stdin/FIFO pipes), followed by 13-byte framed blocks carrying per-block CRC32 checksums and a 13-byte trailer with 0xFF sentinel, combined stream CRC32, and total uncompressed byte count.",
+            "Bounding Rayon batches to num_threads x 2 caps peak RAM on arbitrarily large pipes while keeping all CPU cores saturated.",
+          ],
+          image: {
+            src: "/images/projects/bitpress/02-bpr-format-pipeline-diagram.webp",
+            alt: "Architecture diagram depicting the little-endian .bpr v1 header, 13-byte block frame, and trailer above the 5-stage bounded-memory Rayon pipeline",
+            caption: ".bpr v1 wire format (16B/13B/13B) and bounded-memory deterministic Rayon pipeline.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "LZ77 vs BWT ratios & bit-exact multi-thread SHA-256 determinism",
+          body: [
+            "Canonical Huffman symbol ordering, deterministic package-merge tie-breaking, and ordered batch emission eliminate all parallel scheduling drift: shasum -a 256 produces identical hashes between --threads 1 and --threads 8 for both LZ77 and BWT.",
+            "On 2 MiB JSON API logs, bwt -6 shrinks data to 13.71% compared with 18.31% for lz77 -6—and an O(n) constant-block fast path prevents quadratic slowdowns on repetitive buffers.",
+          ],
+          image: {
+            src: "/images/projects/bitpress/03-lz77-vs-bwt-determinism.webp",
+            alt: "Terminal confirming byte-identical SHA-256 digests between 1-thread and 8-thread compression for both LZ77 and BWT on api-access.log",
+            caption: "Bit-exact SHA-256 parity across 1 and 8 threads for both LZ77 and BWT codecs.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "Full Pareto frontier vs Apple gzip on 20 MiB structured logs",
+          body: [
+            "Measured on Apple M4 Max (14 cores, median of 3 runs, byte-for-byte round-trip verified): lz77 -1 reaches 1,515.3 MB/s compression (5.35x gzip -1), lz77 -9 hits 3,102.2 MB/s decompression (2.42x gzip -9), and bwt -6 reaches 13.92% ratio—beating gzip -9 (16.96%) at 2.27x its speed.",
+          ],
+          image: {
+            src: "/images/projects/bitpress/04-benchmark-charts.webp",
+            alt: "Three-panel horizontal bar chart comparing compression ratio, compression MB/s, and decompression MB/s for bitpress lz77, bitpress bwt, and Apple gzip",
+            caption: "Compression ratio, compression speed, and decompression speed vs Apple gzip on 20 MiB logs.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+        {
+          title: "1-bit corruption rejection & atomic filesystem guards",
+          body: [
+            "Flipping a single bit in any block triggers earliest-block deterministic CRC32 error reporting with expected vs actual hex checksums, while Drop-based OutputGuard deletes partial outputs and preserves the source archive even under --rm.",
+            "OpenOptions::create_new(true) blocks accidental overwrites without -f/--force, and early validation catches --threads 0 or directory inputs before touching target paths.",
+          ],
+          image: {
+            src: "/images/projects/bitpress/05-corruption-and-fs-safety.webp",
+            alt: "Terminal demonstrating 1-bit flip CRC mismatch at block 2, partial-output cleanup keeping corrupt input intact, and atomic overwrite protection",
+            caption: "Deterministic block-indexed CRC failure reporting, partial-output cleanup, and safe --rm guards.",
+            width: 1600,
+            height: 1000,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Language & safety", tech: "Rust 2024 (rustc 1.101.0), 10 modules (9,134 total LOC), 0 panic/unwrap/unsafe/HashMap across 3,656 non-test codec LOC" },
+        { layer: "Codecs", tech: "32 KiB LZ77 + package-merge Canonical Huffman (9-bit L1+L2 decode) and O(n log n) BWT + MTF + RUNA/RUNB Zero-RLE" },
+        { layer: "Runtime crates", tech: "4 direct dependencies: rayon, clap, crc32fast, thiserror" },
+        { layer: "Verification", tech: "79/79 debug & release tests (cli_e2e, every-byte corruption matrix, 400 fuzz buffers, parallel determinism, proptest), Criterion, 32 MiB release soak" },
+      ],
+      diagram: [
+        "File / Stdin / FIFO -> 64k..4m Blocks -> Bounded Rayon Batch (num_threads x 2)",
+        " |- LZ77 (32 KiB hash chain) -> Package-Merge Canonical Huffman (<= 15b)",
+        " |- BWT (O(n log n) prefix-doubling) -> MTF -> Zero-RLE -> 258-sym Huffman",
+        " |- Stored Fallback (if compressed >= raw, exact 13B overhead)",
+        " '-> Ordered Emitter + CRC32 Combine -> .bpr v1 (16B hdr | 13B frames | 13B trl)",
+      ],
+      testing: [
+        "79/79 tests passing in 3.97 s release mode (49 unit + 30 integration across cli_e2e, corruption, parallel, and roundtrip/proptest) including every-byte bit-flip/truncation matrices and 400 random fuzz buffers.",
+        "Verified 32 MiB mixed-corpus release soak proving identical SHA-256 across 1 and 8 threads and stdin/stdout pipes across 5 hardening rounds.",
+      ],
+      results: [
+        "5.35x faster compression and 2.36x faster decompression than Apple gzip -6 on 20 MiB structured logs.",
+        "13.92% BWT ratio beating gzip -9 (16.96%) by 3.04 points at 2.27x speed.",
+        "0 codec violations across 3,656 non-test lines and only 4 direct runtime crates.",
+      ],
+      next: [
+        "Optional SA-IS linear-time suffix array builder to push BWT throughput even higher on 4 MiB blocks.",
+        "Seekable multi-stream archive index allowing random-access reads of individual blocks.",
+        "SIMD-accelerated match-length comparison in the LZ77 hash-chain loop.",
+      ],
+      learned: [
+        "Auditing every allocation proportionally to read bytes and capping incremental reads at 64 KiB stops malicious 10-byte headers from triggering multi-gigabyte OOM crashes.",
+        "Running early CLI validation before opening output files prevents subtle data-loss bugs like -f --threads 0 truncating an existing destination file.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/bitpress/06-cli-help-overview.webp",
+        alt: "bitpress --help and compress --help listing all 5 subcommands, compression levels, codecs, and safe file flags",
+        caption: "Clean 5-subcommand CLI surface supporting streaming pipes, explicit thread counts, and safe flags.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/bitpress/07-compress-inspect-blocks.webp",
+        alt: "bitpress inspect --blocks displaying an 8-row block table highlighting Compressed frames in green and automatic Stored fallback blocks in amber",
+        caption: "Seek-only block-map inspection distinguishing compressed frames from automatic Stored fallbacks.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/bitpress/08-streaming-pipe-and-test.webp",
+        alt: "Streaming stdin/stdout compress and decompress pipeline with u64::MAX streaming header and verified SHA-256 round-trip",
+        caption: "True stdin/stdout streaming with u64::MAX sentinel headers and in-memory CRC32 testing.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/projects/bitpress/09-release-tests-zero-panic.webp",
+        alt: "cargo test --release passing 79/79 tests next to the static audit confirming 0 panic/unsafe/HashMap violations across 3,656 codec LOC",
+        caption: "79/79 release tests paired with the static zero-panic, zero-unsafe audit across 3,656 codec LOC.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
+  {
+    slug: "portctl",
+    title: "portctl",
+    kind: "Personal project, native Rust port & process TUI/CLI",
+    summary:
+      "A 100% offline, single-binary Rust TUI and scriptable CLI for local ports and EADDRINUSE conflicts. Enumerates IPv4/IPv6 TCP and UDP sockets natively via Darwin libproc syscalls on macOS and /proc on Linux—scanning and enriching 1,186 live sockets in a 3.22 ms median with zero lsof calls, 24 DevStack badges, and PID-reuse safety guards.",
+    description:
+      "Built in Rust (2.28 MiB binary) with ratatui, clap, nucleo-matcher, and zero-initialized libc FFI locked by 18 Darwin ABI assertions and 0 production .unwrap()/.expect() calls. Combines a 3-tab TUI (Listening, Connections, Processes by RAM with CPU/RAM sparklines) with ls, who, free, and NDJSON watch subcommands and hardened Smart Restart.",
+    features: [
+      "3.22 ms median native scan+enrich across 1,186 live sockets (2.69 ms scan, 0.54 ms enrich) via direct Darwin libproc syscalls on macOS and /proc parsing on Linux—zero lsof or ps subprocess calls",
+      "Sound FFI locked by 18 Darwin ABI size/offset assertions, 44/44 documented unsafe blocks, and 0 production .unwrap()/.expect() calls across a 2.28 MiB binary",
+      "Classifies 24 developer stack badges (Next.js, Vite, FastAPI, Spring, Cargo, Postgres, Redis, Ollama, Docker, etc.) without ancestor-path false positives, plus --dev-only OS noise filtering and nucleo-matcher fuzzy search",
+      "3-tab ratatui TUI (Listening Ports, All Connections with TCP state machines, Processes by RAM) with 60-sample CPU/RAM sparklines, Detail Drawer, Quick Copy menu, and full 6-tuple row selection pinning",
+      "Defense-in-depth kill & Smart Restart guards: sub-second PID incarnation checks (fail-closed on EPERM), PID 0/1/self and root/system blocks, O_NOFOLLOW|O_NONBLOCK 0o600 log checks before SIGTERM, and ANSI/BiDi sanitization",
+      "Scriptable CLI (ls, who, free, NDJSON watch) executing ls --json in a 9.18 ms median with strict 1..=65535 validation, BrokenPipe safety, and POSIX sigaction + panic-hook terminal restoration",
+      "Live differential parity verified against lsof -i -P -n across 1,182+ live macOS sockets (0 port/state mismatches) and ps -ww across 29/29 user processes",
+      "126/126 automated unit, lifecycle, stress, fuzz, TestBackend, and real-PTY tests passing 3x consecutively with zero flakes across 5 adversarial QA cycles",
+    ],
+    tags: ["Systems", "DevOps"],
+    stack: ["Rust", "ratatui", "clap", "libproc", "procfs", "sysinfo"],
+    cover: {
+      src: "/images/projects/portctl/01-tui-listening-ports.webp",
+      alt: "portctl --dev-only ratatui Tab 1 Listening Ports displaying 13 local dev services with DevStack badges, CPU/RAM metrics, and project directories",
+      width: 1600,
+      height: 933,
+      position: "top",
+    },
+    links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/MahmoudMans/portctl" }],
+    featured: false,
+    facts: [
+      { label: "Status", value: "Production, 2.28 MiB binary, 101 commits" },
+      { label: "Scale", value: "3.22 ms scan+enrich (1,186 sockets), 24 DevStack badges" },
+      { label: "Tests", value: "126/126 tests (3x zero-flake) + 5 QA cycles" },
+    ],
+    caseStudy: {
+      problem: [
+        "Debugging EADDRINUSE conflicts or zombie dev servers usually means chaining slow lsof -i, ps, and kill -9 commands across terminals—often risking killing the wrong PID if the OS recycled it or accidentally terminating a system daemon.",
+        "Raw socket listings flood developers with background macOS/Linux daemons and hide which project directory, runtime stack, or memory footprint actually owns a port.",
+        "Tools calling Darwin libproc through uninitialized FFI structs or writing unsanitized argv/cwd strings into a TUI risk undefined behavior, terminal escape spoofing, and corrupted TTY modes on crash.",
+      ],
+      approach: [
+        "portctl queries IPv4/IPv6 TCP and UDP sockets directly through zero-initialized libc Darwin libproc syscalls (locked by 18 compile/test ABI layout assertions) and native Linux /proc parsing, reusing a ProcessEnricher and nucleo-matcher instance for a 3.22 ms scan+enrich median.",
+        "Every destructive action (SIGTERM/SIGKILL, CLI free, and detached Smart Restart) verifies PID != 0/1/self, live non-system status, sub-second PID incarnation identity (failing closed on EPERM), executable permissions, and O_NOFOLLOW|O_NONBLOCK 0o600 log safety before sending any signal.",
+        "An RAII TerminalGuard paired with POSIX sigaction handlers and a TUI_ACTIVE-gated panic hook ensures the user's terminal is always restored cleanly.",
+      ],
+      audience: [
+        { name: "Full-stack and AI developers", detail: "Spot EADDRINUSE conflicts, inspect Next.js/FastAPI/Spring/Ollama listeners by project directory, and Smart Restart stuck services safely." },
+        { name: "DevOps and shell scripters", detail: "Pipe portctl ls --json, who <port> --json, free <port>, and NDJSON watch streams directly into Makefiles and CI preflight checks." },
+      ],
+      highlights: [
+        {
+          title: "3.22 ms native socket inspection & 60-sample CPU/RAM sparklines",
+          body: [
+            "Pressing Enter expands the Detail Drawer with PPID, uptime, sanitized full argv, absolute CWD, held ports, established peer count, and bounded 60-sample VecDeque CPU% and RAM ratatui Sparklines computed from native Mach task ticks (or Linux /proc/<pid>/stat).",
+            "Tab 1 (--dev-only) strips background OS noise while disclosing hidden system PID counts truthfully in the header.",
+          ],
+          image: {
+            src: "/images/projects/portctl/02-tui-detail-drawer-sparklines.webp",
+            alt: "portctl Tab 1 with the cyan Detail Drawer expanded for PID 48219 Next.js showing CMD, CWD, held ports, and live green CPU% and purple RAM sparklines",
+            caption: "Detail Drawer with full command metadata and rolling 60-sample CPU% and RAM sparklines.",
+            width: 1600,
+            height: 933,
+          },
+        },
+        {
+          title: "PID-reuse & system-daemon kill safety guards",
+          body: [
+            "Pressing X (SIGKILL) on a flagged OS daemon raises a high-contrast dual-banner red confirmation modal. Before delivering any signal, portctl checks PID != 0/1/self, rejects accidental modifier chords, and verifies the process's OS start timestamp (failing closed on EPERM) to block recycled-PID kills.",
+            "Shared single-line sanitization strips C0/C1 control sequences and Unicode BiDi overrides across both CLI and TUI so hostile process names cannot spoof modal prompts.",
+          ],
+          image: {
+            src: "/images/projects/portctl/03-tui-kill-modal-system-warning.webp",
+            alt: "Centered red Confirm SIGKILL modal over mDNSResponder displaying dual danger banners warning of unsaved state loss and OS destabilization",
+            caption: "System/root daemon kill confirmation modal backed by PID-reuse and BiDi-spoofing guards.",
+            width: 1600,
+            height: 933,
+          },
+        },
+        {
+          title: "Zero-allocation nucleo-matcher live fuzzy search",
+          body: [
+            "Typing / filters ports instantaneously across port number, PID, protocol, bind address, DevStack badge, process name, argv, and CWD using a reused nucleo-matcher instance.",
+            "Row selection resets automatically to the top-ranked match on filter change so quick search-to-kill flows never target a stale row.",
+          ],
+          image: {
+            src: "/images/projects/portctl/04-tui-fuzzy-search.webp",
+            alt: "portctl live /acme fuzzy search bar instantaneously narrowing 13 listening services down to 5 matching acme project listeners",
+            caption: "Instant nucleo-matcher fuzzy search across ports, stack badges, argv, and directories.",
+            width: 1600,
+            height: 933,
+          },
+        },
+        {
+          title: "Scriptable JSON CLI & live differential lsof parity",
+          body: [
+            "portctl ls --json executes in a 9.18 ms median (9.82 ms cold) and matches lsof -i -P -n across 1,182+ live macOS sockets with 0 port or state mismatches.",
+            "who <port> --json exits 0 when bound and 1 when free, free <port> pins confirmed PIDs across SIGTERM-to-SIGKILL escalation, and watch <port> --json streams real-time NDJSON bind/unbind events.",
+          ],
+          image: {
+            src: "/images/projects/portctl/05-cli-ls-and-who-json.webp",
+            alt: "Real zsh release output of portctl ls --dev-only and portctl who 18000 --json showing structured socket and process JSON",
+            caption: "Scriptable portctl ls --dev-only and structured portctl who --json release runs.",
+            width: 1600,
+            height: 933,
+          },
+        },
+      ],
+      stackRows: [
+        { layer: "Language & FFI", tech: "Rust (Edition 2021), direct libc Darwin libproc syscalls (18 ABI assertions, 44/44 documented unsafe blocks), Linux /proc parser, sysinfo 0.33" },
+        { layer: "TUI & search", tech: "ratatui 0.29, crossterm 0.28 (3 tabs, sparklines, modals), nucleo-matcher 0.3, arboard 3 clipboard" },
+        { layer: "CLI & formats", tech: "clap 4 (ls, who, free, watch), serde_json, NDJSON streaming, thiserror 2" },
+        { layer: "Testing", tech: "126/126 automated tests (51 unit, 13 classify, 14 Linux procfs fuzz, 19 lifecycle, 6 stress, 23 TUI/PTY), assert_cmd, 5 QA cycles" },
+      ],
+      diagram: [
+        "macOS Darwin libproc FFI (18 ABI checks) | Linux /proc/net/* + /proc/<pid>/fd",
+        "      |  3.22 ms median scan + enrich across 1,186 sockets (0 lsof/ps calls)",
+        "      v",
+        "ProcessEnricher -> 24 DevStack Badges + 60-Sample CPU/RAM Ring Buffers + Sanitizer",
+        " |- 3-Tab ratatui TUI: Listening | Connections (6-tuple pin) | RAM + Fuzzy /Search",
+        " |- Scriptable CLI: ls | who | free | watch (Table / JSON / NDJSON)",
+        " '-> Safety Gate: PID Incarnation Check + Root Guard + O_NOFOLLOW Smart Restart",
+      ],
+      testing: [
+        "126/126 automated tests passing 3 consecutive times with zero flakes across unit, DevStack classification, Linux /proc fuzzing, live socket lifecycle, stress, TestBackend, and real PTY rendering (5.18 ms first frame at 80x24).",
+        "Live differential audits matched lsof -i -P -n across 1,182+ macOS sockets (0 mismatches) and ps -ww across 29/29 user processes (0 envp leaks).",
+      ],
+      results: [
+        "3.22 ms median scan+enrich across 1,186 live sockets and 9.18 ms median CLI ls --json execution.",
+        "2.28 MiB offline single binary across 101 commits with 0 production .unwrap()/.expect() calls.",
+        "5 adversarial QA cycles covering symlink/FIFO log hardening, PID-reuse defense, and terminal restoration.",
+      ],
+      next: [
+        "Live Linux x86_64/arm64 CI runner exercising PTY and /proc integration alongside the existing 14 mock-procfs suites.",
+        "Optional Docker/OrbStack container-name enrichment mapping published host ports directly to container IDs.",
+        "Homebrew tap and prebuilt GitHub Release binaries for macOS and Linux.",
+      ],
+      learned: [
+        "Replacing upstream FFI wrappers that leave structs uninitialized with zero-initialized libc calls locked by ABI size/offset tests prevents subtle UB across OS upgrades.",
+        "Pinning TUI selection on a 6-tuple socket key (pid, proto, local/remote endpoints, fd) eliminates frustrating cursor jumps during fast background polling.",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/projects/portctl/06-tui-all-connections.webp",
+        alt: "portctl Tab 2 Connections displaying 23 live sockets with REMOTE endpoints and TCP states including LISTEN, ESTABLISHED, CLOSE_WAIT, and TIME_WAIT",
+        caption: "Tab 2 All Connections exposing remote peers and TCP state machines with 6-tuple row pinning.",
+        width: 1600,
+        height: 933,
+      },
+      {
+        src: "/images/projects/portctl/07-tui-processes-by-ram.webp",
+        alt: "portctl Tab 3 Processes by RAM grouping multi-port processes by PID with consolidated port counts and inline CPU sparklines",
+        caption: "Tab 3 Processes by RAM consolidating multi-port PIDs with inline CPU trend sparklines.",
+        width: 1600,
+        height: 933,
+      },
+      {
+        src: "/images/projects/portctl/08-tui-smart-restart.webp",
+        alt: "Smart Restart confirmation modal previewing exact uvicorn CMD, working directory, and 0o600 detached log path before SIGTERM",
+        caption: "Hardened Smart Restart modal previewing CMD, CWD, and O_NOFOLLOW 0o600 detached log path.",
+        width: 1600,
+        height: 933,
+      },
+      {
+        src: "/images/projects/portctl/09-tui-copy-menu.webp",
+        alt: "Quick Copy popup offering single-key copy presets for PID, localhost URL, or kill -9 command via arboard",
+        caption: "Single-key Quick Copy popup for PID, localhost URL, or kill command.",
+        width: 1600,
+        height: 933,
+      },
+      {
+        src: "/images/projects/portctl/10-cli-free-and-watch.webp",
+        alt: "Live CLI session running interactive portctl free 18000 and streaming portctl watch 18090 --json NDJSON lifecycle events",
+        caption: "Interactive portctl free with verified exit-code flip alongside live NDJSON portctl watch.",
+        width: 1600,
+        height: 933,
+      },
+      {
+        src: "/images/projects/portctl/11-cli-help.webp",
+        alt: "portctl --version, --help, and free --help displaying TUI flags, all 4 subcommands, and escalation options",
+        caption: "Clean clap CLI surface propagating shared --tcp/--udp/--dev-only flags cleanly.",
+        width: 1600,
+        height: 933,
+      },
+    ],
+  },
+  {
     slug: "infra-sentinel",
     title: "Infra Sentinel",
     kind: "Personal project, open source (MIT)",
@@ -2812,7 +4248,7 @@ export const projects: Project[] = [
       position: "top",
     },
     links: [{ kind: "github", label: "Source on GitHub", href: "https://github.com/mansouriorg/infra-sentinel" }],
-    featured: true,
+    featured: false,
     facts: [
       { label: "Scale", value: "151 API endpoints, 43 tables, 21 pages" },
       { label: "Tests", value: "444 unit, 54 end-to-end and 25 browser tests passing" },

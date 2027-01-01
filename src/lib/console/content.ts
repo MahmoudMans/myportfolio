@@ -232,7 +232,7 @@ export function tagCounts(files: CaseFile[]): { tag: string; count: number }[] {
       counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
   }
-  const preferred = ["AI", "Security", "Web", "Mobile", "DevOps"];
+  const preferred = ["AI", "Security", "Systems", "Web", "Mobile", "DevOps"];
   order.sort((a, b) => (preferred.indexOf(a) + 99) % 99 - (preferred.indexOf(b) + 99) % 99);
   return order.map((tag) => ({ tag, count: counts.get(tag) ?? 0 }));
 }
